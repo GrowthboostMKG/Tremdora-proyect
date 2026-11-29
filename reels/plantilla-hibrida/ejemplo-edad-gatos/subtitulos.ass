@@ -1,0 +1,71 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Inter ExtraBold,88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,5.5,3,2,50,50,420,1
+Style: SubDark,Inter ExtraBold,88,&H001F2A3A,&H001F2A3A,&H00E8F4FB,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,2,50,50,420,1
+Style: Big,Inter Black,112,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,6,4,8,50,50,330,1
+Style: Mid,Inter Black,88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,5,4,8,50,50,340,1
+Style: Huge,Inter Black,230,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,9,5,8,50,50,300,1
+Style: Top,Inter Black,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,5,3,8,50,50,110,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.15,0:00:01.15,Sub,,0,0,0,,¿Tu gato acaba de
+Dialogue: 1,0:00:01.15,0:00:02.26,Sub,,0,0,0,,cumplir {\c&H00E1FF&}un año{\c&HFFFFFF&}?
+Dialogue: 1,0:00:02.66,0:00:03.37,Sub,,0,0,0,,Y no, no tiene
+Dialogue: 1,0:00:03.37,0:00:05.44,Sub,,0,0,0,,{\c&H00E1FF&}siete años{\c&HFFFFFF&} humanos.
+Dialogue: 1,0:00:05.55,0:00:06.62,Sub,,0,0,0,,Tiene {\c&H00E1FF&}quince{\c&HFFFFFF&}.
+Dialogue: 1,0:00:07.02,0:00:08.44,SubDark,,0,0,0,,Multiplicar {\c&H1E8FC8&}por siete{\c&H1F2A3A&}
+Dialogue: 1,0:00:08.44,0:00:09.47,SubDark,,0,0,0,,es un {\c&H1E8FC8&}error{\c&H1F2A3A&}.
+Dialogue: 1,0:00:09.87,0:00:11.06,SubDark,,0,0,0,,Los gatos envejecen
+Dialogue: 1,0:00:11.06,0:00:12.07,SubDark,,0,0,0,,a {\c&H1E8FC8&}toda velocidad{\c&H1F2A3A&}
+Dialogue: 1,0:00:12.07,0:00:12.89,SubDark,,0,0,0,,al principio
+Dialogue: 1,0:00:12.89,0:00:14.44,SubDark,,0,0,0,,y luego {\c&H1E8FC8&}pisan el freno{\c&H1F2A3A&}.
+Dialogue: 1,0:00:14.84,0:00:16.08,Sub,,0,0,0,,Con solo {\c&H00E1FF&}seis meses{\c&HFFFFFF&}
+Dialogue: 1,0:00:16.08,0:00:16.93,Sub,,0,0,0,,ya tiene unos
+Dialogue: 1,0:00:16.93,0:00:18.27,Sub,,0,0,0,,{\c&H00E1FF&}diez años{\c&HFFFFFF&} humanos.
+Dialogue: 1,0:00:18.48,0:00:20.11,Sub,,0,0,0,,Y ahí empieza el lío:
+Dialogue: 1,0:00:20.11,0:00:21.67,Sub,,0,0,0,,entra en la {\c&H00E1FF&}pubertad{\c&HFFFFFF&}.
+Dialogue: 1,0:00:22.07,0:00:22.72,Sub,,0,0,0,,¿Cómo sabes si
+Dialogue: 1,0:00:22.72,0:00:23.62,Sub,,0,0,0,,ya ha llegado?
+Dialogue: 1,0:00:24.02,0:00:25.62,Sub,,0,0,0,,Fíjate en estas {\c&H00E1FF&}señales{\c&HFFFFFF&}.
+Dialogue: 1,0:00:25.91,0:00:27.05,Sub,,0,0,0,,Si es {\c&H00E1FF&}macho{\c&HFFFFFF&}:
+Dialogue: 1,0:00:27.05,0:00:27.05,Sub,,0,0,0,,{\c&H00E1FF&}marca con pis{\c&HFFFFFF&}
+Dialogue: 1,0:00:27.05,0:00:28.93,Sub,,0,0,0,,de olor {\c&H00E1FF&}muy fuerte{\c&HFFFFFF&}
+Dialogue: 1,0:00:28.93,0:00:30.17,Sub,,0,0,0,,y se pasa el día
+Dialogue: 1,0:00:30.17,0:00:31.83,Sub,,0,0,0,,intentando {\c&H00E1FF&}escaparse{\c&HFFFFFF&}.
+Dialogue: 1,0:00:32.23,0:00:33.27,Sub,,0,0,0,,Si es {\c&H00E1FF&}hembra{\c&HFFFFFF&}:
+Dialogue: 1,0:00:33.27,0:00:35.11,Sub,,0,0,0,,{\c&H00E1FF&}maúlla{\c&HFFFFFF&} día y noche,
+Dialogue: 1,0:00:35.11,0:00:36.84,Sub,,0,0,0,,{\c&H00E1FF&}se revuelca{\c&HFFFFFF&} por el suelo
+Dialogue: 1,0:00:36.84,0:00:38.16,Sub,,0,0,0,,y {\c&H00E1FF&}levanta la cola{\c&HFFFFFF&}.
+Dialogue: 1,0:00:38.56,0:00:39.63,Sub,,0,0,0,,Si ves esto,
+Dialogue: 1,0:00:39.63,0:00:39.63,Sub,,0,0,0,,toca hablar con
+Dialogue: 1,0:00:39.63,0:00:40.91,Sub,,0,0,0,,tu {\c&H00E1FF&}veterinario{\c&HFFFFFF&}
+Dialogue: 1,0:00:40.91,0:00:42.32,Sub,,0,0,0,,sobre la {\c&H00E1FF&}castración{\c&HFFFFFF&}.
+Dialogue: 1,0:00:42.72,0:00:43.79,SubDark,,0,0,0,,Lo habitual es hacerla
+Dialogue: 1,0:00:43.79,0:00:45.17,SubDark,,0,0,0,,entre los {\c&H1E8FC8&}cuatro{\c&H1F2A3A&}
+Dialogue: 1,0:00:45.17,0:00:46.30,SubDark,,0,0,0,,y los {\c&H1E8FC8&}seis meses{\c&H1F2A3A&},
+Dialogue: 1,0:00:46.30,0:00:47.79,SubDark,,0,0,0,,antes del {\c&H1E8FC8&}primer celo{\c&H1F2A3A&}.
+Dialogue: 1,0:00:48.19,0:00:49.65,Sub,,0,0,0,,Te ahorras {\c&H00E1FF&}marcajes{\c&HFFFFFF&},
+Dialogue: 1,0:00:49.65,0:00:50.45,Sub,,0,0,0,,{\c&H00E1FF&}fugas{\c&HFFFFFF&} y
+Dialogue: 1,0:00:50.45,0:00:51.80,Sub,,0,0,0,,{\c&H00E1FF&}camadas sorpresa{\c&HFFFFFF&}.
+Dialogue: 1,0:00:52.20,0:00:53.30,SubDark,,0,0,0,,Con {\c&H1E8FC8&}dos años{\c&H1F2A3A&}
+Dialogue: 1,0:00:53.30,0:00:55.35,SubDark,,0,0,0,,tendrá {\c&H1E8FC8&}veinticuatro{\c&H1F2A3A&}.
+Dialogue: 1,0:00:55.49,0:00:56.72,SubDark,,0,0,0,,Después, cuatro
+Dialogue: 1,0:00:56.72,0:00:58.17,SubDark,,0,0,0,,por cada cumpleaños:
+Dialogue: 1,0:00:58.17,0:01:00.14,SubDark,,0,0,0,,con {\c&H1E8FC8&}cinco{\c&H1F2A3A&}, {\c&H1E8FC8&}treinta y seis{\c&H1F2A3A&}.
+Dialogue: 1,0:01:00.25,0:01:00.61,SubDark,,0,0,0,,Con {\c&H1E8FC8&}diez{\c&H1F2A3A&},
+Dialogue: 1,0:01:00.61,0:01:01.57,SubDark,,0,0,0,,{\c&H1E8FC8&}cincuenta y seis{\c&H1F2A3A&}.
+Dialogue: 1,0:01:01.86,0:01:02.80,Sub,,0,0,0,,Y con {\c&H00E1FF&}veinte{\c&HFFFFFF&}…
+Dialogue: 1,0:01:03.20,0:01:04.36,Sub,,0,0,0,,¡{\c&H00E1FF&}noventa y seis{\c&HFFFFFF&}!
+Dialogue: 1,0:01:04.76,0:01:06.20,Sub,,0,0,0,,Con la {\c&H00E1FF&}regla del siete{\c&HFFFFFF&}
+Dialogue: 1,0:01:06.20,0:01:07.82,Sub,,0,0,0,,serían {\c&H00E1FF&}ciento cuarenta{\c&HFFFFFF&}.
+Dialogue: 1,0:01:08.15,0:01:09.56,Sub,,0,0,0,,Comenta {\c&H00E1FF&}MUESTRA{\c&HFFFFFF&}
+Dialogue: 1,0:01:09.56,0:01:10.80,Sub,,0,0,0,,y te envío {\c&H00E1FF&}gratis{\c&HFFFFFF&}
+Dialogue: 1,0:01:10.80,0:01:12.01,Sub,,0,0,0,,una muestra.
+Dialogue: 2,0:01:08.15,0:01:13.51,Top,,0,0,0,,{\fscx35\fscy35\t(0,130,\fscx112\fscy112)\t(130,230,\fscx100\fscy100)}Comenta {\c&H00E1FF&}MUESTRA{\c&HFFFFFF&} {\fnDejaVu Sans\b1\c&H2ED6FF&}↓{\r}\N{\fs54}muestra gratis del eBook Edad Dorada
