@@ -5,7 +5,7 @@ U = "/root/.claude/uploads/d5eba29c-e845-53e8-a830-7c82491f7ee7"
 VOICE = f"{W}/voz.wav"
 MUSIC = f"{W}/silencio.wav" if "--nomusic" in sys.argv else f"{W}/musica.wav"
 VOFF = 0.15      # voice offset in the video
-TAIL = 1.8       # seconds after the voice ends
+TAIL = 3.2       # seconds after the voice ends
 FPS = 30
 
 CH = ["¿Tu gato acaba de", "cumplir un año?", "Y no, no tiene", "siete años humanos.", "Tiene quince.",
@@ -19,7 +19,7 @@ CH = ["¿Tu gato acaba de", "cumplir un año?", "Y no, no tiene", "siete años h
       "Te ahorras marcajes,", "fugas y", "camadas sorpresa.", "Con dos años", "tendrá veinticuatro.",
       "Después, cuatro", "por cada cumpleaños:", "con cinco, treinta y seis.", "Con diez,", "cincuenta y seis.",
       "Y con veinte…", "¡noventa y seis!", "Con la regla del siete", "serían ciento cuarenta.",
-      "Comenta MUESTRA", "y te envío gratis", "una muestra."]
+      "Comenta MUESTRA."]
 
 # ---------- timing from pauses ----------
 def run(cmd):
@@ -29,7 +29,7 @@ EL0 = f"{U}/4f512422-Cumplean_os_gatuno_.mp3"
 NEWEND = f"{U}/483b6452-Trozo_cumplean_os_.mp3"
 EL = f"{W}/voz_combinada.wav"
 if not os.path.exists(EL) or "--voice" in sys.argv:
-    run(f"ffmpeg -v error -y -i '{EL0}' -i '{NEWEND}' -filter_complex \"[0:a]atrim=0:72.2,asetpts=PTS-STARTPTS[a];[1:a]atrim=13.1:16.595,asetpts=PTS-STARTPTS,afade=t=out:st=3.405:d=0.09,apad=pad_dur=0.25,volume=1.9dB,asetpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=0:a=1[o]\" -map \"[o]\" -ar 44100 -ac 1 {EL}")
+    run(f"ffmpeg -v error -y -i '{EL0}' -i '{NEWEND}' -filter_complex \"[0:a]atrim=0:72.2,asetpts=PTS-STARTPTS[a];[1:a]atrim=13.1:14.45,asetpts=PTS-STARTPTS,afade=t=out:st=1.30:d=0.05,apad=pad_dur=0.25,volume=1.9dB,asetpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=0:a=1[o]\" -map \"[o]\" -ar 44100 -ac 1 {EL}")
 def probe_dur(p): return float(run(f"ffprobe -v error -show_entries format=duration -of csv=p=0 '{p}'").stdout)
 def sildet(p, n=-35, d=0.25):
     o = run(f"ffmpeg -i '{p}' -af silencedetect=n={n}dB:d={d} -f null -").stderr
@@ -45,7 +45,7 @@ tot_sp = sum(b - a for a, b in SP)
 def weight(s): return len(re.sub(r"[^\wáéíóúñü]", "", s, flags=re.I)) + 1.5 * s.count(" ")
 ws = [weight(c) for c in CH]; W_ALL = sum(ws)
 GROUPS = [(0,1),(2,3),(4,4),(5,6),(7,10),(11,13),(14,15),(16,17),(18,18),(19,23),(24,27),(28,31),(32,35),
-          (36,38),(39,40),(41,43),(44,45),(46,46),(47,47),(48,49),(50,52)]
+          (36,38),(39,40),(41,43),(44,45),(46,46),(47,47),(48,49),(50,50)]
 def sp2real(x):
     for a, b in SP:
         if x <= b - a: return a + x
@@ -216,7 +216,7 @@ OV = [  # (from chunk, to chunk or None=end, text, style)
  (50,55, "GUÁRDALO · COMPÁRTELO", "Mid"),
  (55,None,"SÍGUENOS  "+G("+",YEL)+"\\N{\\fs54}Link en bio", "Top"),
 ]
-OV = [(50, None, "Comenta {\\c&H00E1FF&}MUESTRA{\\c&HFFFFFF&} "+G("↓",YEL)+"\\N{\\fs54}muestra gratis del eBook Edad Dorada", "Top")]
+OV = [(50, None, "Comenta {\\c&H00E1FF&}MUESTRA{\\c&HFFFFFF&} "+G("↓",YEL)+"\\N{\\fs58}y recibe GRATIS una muestra\\N{\\fs58}del eBook Edad Dorada", "Top")]
 
 YEL_HL = "{\\c&H00E1FF&}"
 HL = {1:["un año"],3:["siete años"],4:["quince"],5:["por siete"],6:["error"],8:["toda velocidad"],10:["pisan el freno"],
@@ -224,7 +224,7 @@ HL = {1:["un año"],3:["siete años"],4:["quince"],5:["por siete"],6:["error"],8
       24:["hembra"],25:["maúlla"],26:["se revuelca"],27:["levanta la cola"],30:["veterinario"],31:["castración"],
       33:["cuatro"],34:["seis meses"],35:["primer celo"],36:["marcajes"],37:["fugas"],38:["camadas sorpresa"],39:["dos años"],
       40:["veinticuatro"],43:["cinco","treinta y seis"],44:["diez"],45:["cincuenta y seis"],46:["veinte"],47:["noventa y seis"],
-      48:["regla del siete"],49:["ciento cuarenta"],50:["MUESTRA"],51:["gratis"]}
+      48:["regla del siete"],49:["ciento cuarenta"],50:["MUESTRA"]}
 def hl(c, i):
     for w in HL.get(i, []):
         c = c.replace(w, YEL_HL + w + "{\\c&HFFFFFF&}", 1)
