@@ -29,7 +29,7 @@ EL0 = f"{U}/4f512422-Cumplean_os_gatuno_.mp3"
 NEWEND = f"{U}/483b6452-Trozo_cumplean_os_.mp3"
 EL = f"{W}/voz_combinada.wav"
 if not os.path.exists(EL) or "--voice" in sys.argv:
-    run(f"ffmpeg -v error -y -i '{EL0}' -i '{NEWEND}' -filter_complex \"[0:a]atrim=0:72.2,asetpts=PTS-STARTPTS[a];[1:a]atrim=13.1:16.65,asetpts=PTS-STARTPTS,afade=t=out:st=3.49:d=0.06,apad=pad_dur=0.25,volume=1.9dB,asetpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=0:a=1[o]\" -map \"[o]\" -ar 44100 -ac 1 {EL}")
+    run(f"ffmpeg -v error -y -i '{EL0}' -i '{NEWEND}' -filter_complex \"[0:a]atrim=0:72.2,asetpts=PTS-STARTPTS[a];[1:a]atrim=13.1:16.595,asetpts=PTS-STARTPTS,afade=t=out:st=3.405:d=0.09,apad=pad_dur=0.25,volume=1.9dB,asetpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=0:a=1[o]\" -map \"[o]\" -ar 44100 -ac 1 {EL}")
 def probe_dur(p): return float(run(f"ffprobe -v error -show_entries format=duration -of csv=p=0 '{p}'").stdout)
 def sildet(p, n=-35, d=0.25):
     o = run(f"ffmpeg -i '{p}' -af silencedetect=n={n}dB:d={d} -f null -").stderr
