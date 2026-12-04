@@ -63,7 +63,7 @@ SHOTS = [
  (3.44,  "c7c47f8d", "vid", dict(ss=0.0, zoom="punch")),              # cara oscura: el frío le pinta
  (6.74,  "1296681b", "vid", dict(ss=0.0, zoom="punch")),              # ¿personas? cara de sorpresa
  (9.94,  I["madre_cria"], "img", dict(zoom="slowin")),                 # barriga de su madre
- (12.98, "8d125037", "vid", dict(ss=0.0, zoom="in")),                 # blancos como la nieve
+ (12.98, "05d35270", "vid", dict(ss=0.6, zoom="in")),                 # blancos como la nieve (gatito blanco)
  (15.88, "melanina", "gfx", dict(ev=lambda t0: {"frias": T(19.66) - t0})),
  (21.86, I["sofa_patas"], "zones", {}),                                # zoom orejas, hocico, patas, cola
  (28.93, "763394f1", "vid", dict(ss=0.0, zoom="punch")),              # pero espera... raro
