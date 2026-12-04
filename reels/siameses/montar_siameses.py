@@ -71,20 +71,20 @@ SHOTS = [
  (34.12, "rapado", "gfx", dict(ev=lambda t0: {"arrow": 0.3, "after": T(35.1) - t0})),
  (36.80, "ceca4739", "vid", dict(ss=0.0, zoom="in")),                 # Moscú (invierno en la ventana)
  (38.40, I["hoodie"], "img", dict(zoom="in", focus=(0.45, 0.30))),    # abriguito
- (40.18, "b2aa6f88", "vid", dict(ss=0.3, zoom="in")),                 # pelo blanco (lomo claro)
+ (40.18, "a8e1f803", "vid", dict(ss=1.2, zoom="in")),                 # pelo blanco (gato blanco)
  (42.98, "90d2e901", "vid", dict(ss=0.0, zoom="in")),                 # Tailandia
  (44.52, I["manuscrito"], "img", dict(zoom="slowin", fit=True)),       # diamante de la luna
  (46.48, "ff20a616", "vid", dict(ss=1.6, zoom="in")),                 # oro de los reyes
  (47.62, I["pintura"], "img", dict(zoom="slowin", focus=(0.6, 0.35))), # gato de los reyes
- (48.94, I["bizco_arriba"], "img", dict(zoom="punch", focus=(0.45, 0.30))),  # se le cruzaron los ojos
+ (48.94, I["sol_cara"], "img", dict(zoom="punch", focus=(0.5, 0.45))),      # se le cruzaron los ojos
  (51.40, I["bizco_sentado"], "img", dict(zoom="in", focus=(0.5, 0.3))),      # vigilar la copa del rey
  (53.92, "gen", "gfx", dict(ev=lambda t0: {"x": 0.25, "ciencia": T(54.36) - t0, "gen": T(55.76) - t0})),
  (57.42, I["medio_ojo"], "img", dict(zoom="slowin")),                  # Y sí...
  (59.80, I["ojazos"], "img", dict(zoom="slowin", focus=(0.5, 0.35))),  # gatos más bonitos
  (62.58, "personas", "gfx", dict(ev=lambda t0: {"cabeza": T(65.44) - t0, "brazos": T(67.64) - t0})),
- (69.92, I["sol_cara"], "img", dict(zoom="slowin", focus=(0.5, 0.4))),# peina canas
- (72.04, "688f27e4", "vid", dict(ss=0.0, zoom="in")),                 # comenta MUESTRA
- (74.60, "cta", "gfx", dict(ev=lambda t0: {})),                       # tarjeta eBook
+ (69.92, I["bizco_arriba"], "img", dict(zoom="slowin", focus=(0.45, 0.35))),# peina canas (gato mayor)
+ (72.04, "cta", "gfx", dict(ev=lambda t0: {})),                       # tarjeta comenta MUESTRA
+ (74.60, "ebookcrop", "img", dict(zoom="slowin", fit=True, fitw=820, fity=90)),  # portada eBook Edad Dorada
  (77.74, "c27409e8", "vid", dict(ss=1.3, zoom="punch", crop="1206:2150:0:0")),  # lo más increíble...
 ]
 GFX_RANGES = []
@@ -151,8 +151,8 @@ def build_segments():
             cmd = f"ffmpeg -v error -y -ss {ss} -i '{p}' -filter_complex \"[0:v]{pre},{zp},{GRADE},setsar=1[v]\""
         else:
             if o.get("fit"):  # wide image on blurred copy of itself
-                vf = (f"split[a][b];[a]{COV},boxblur=30:3,eq=brightness=-0.06[bg];[b]scale=1040:-2[fg];"
-                      f"[bg][fg]overlay=(W-w)/2:(H-h)/2-180,scale=1620:2880,{zp},{GRADE},setsar=1")
+                vf = (f"split[a][b];[a]{COV},boxblur=30:3,eq=brightness=-0.06[bg];[b]scale={o.get('fitw', 1040)}:-2[fg];"
+                      f"[bg][fg]overlay=(W-w)/2:(H-h)/2-{o.get('fity', 180)},scale=1620:2880,{zp},{GRADE},setsar=1")
             else:
                 vf = f"{COV},scale=1620:2880,{zp},{GRADE},setsar=1"
             cmd = f"ffmpeg -v error -y -loop 1 -framerate {FPS} -i '{p}' -filter_complex \"[0:v]{vf}[v]\""
@@ -203,7 +203,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         sty = "SubBox" if any(a <= mid < b for a, b in gfx) else "Sub"
         ev.append(f"Dialogue: 1,{ts(t0)},{ts(t1)},{sty},,0,0,0,,{POP}{hl(c)}")
     # small top reminder over the photo right before the CTA card
-    ev.append(f"Dialogue: 2,{ts(T(72.04))},{ts(T(74.60))},Top,,0,0,0,,{POP}Comenta {YEL}MUESTRA{WHT} ↓")
+    ev.append(f"Dialogue: 2,{ts(T(74.60))},{ts(T(77.74))},Top,,0,0,0,,{POP}Comenta {YEL}MUESTRA{WHT} ↓")
     open(f"{WORK}/subs.ass", "w").write(hdr + "\n".join(ev) + "\n")
 
 # ---------------- final (voice only) ----------------
