@@ -16,7 +16,12 @@ os.makedirs(BUILD, exist_ok=True)
 W, H, FPS = 1080, 1920, 30
 VOFF = 0.15                     # la voz empieza un poco después del primer fotograma
 VOICE_END = 73.33
-END = VOFF + VOICE_END + 1.9    # cola tranquila al final
+# Se quita la frase de contenidos (20 momentos, ritual, alimentación y ejercicios: son del pack completo)
+CUT = (46.95, 57.85)
+CUT_D = CUT[1] - CUT[0]
+def V(t):  # tiempo en la narración original -> tiempo en la narración recortada
+    return t if t <= CUT[0] else max(CUT[0], t - CUT_D)
+END = VOFF + V(VOICE_END) + 1.9    # cola tranquila al final
 
 CREAM = (251, 244, 232); BROWN = (58, 42, 31); GOLD = (212, 154, 42); SOFT = (120, 98, 80)
 F = "/usr/share/fonts/opentype/inter/"
@@ -37,11 +42,11 @@ SEG = [
     (16.30, 22.75, "img", "05_mujer_gato.png", "in"),
     (22.75, 28.70, "img", "04_ojos.png", "slow"),
     (28.70, 37.50, "gfx", "movil", None),
-    (37.50, 47.20, "gfx", "lista", None),
-    (47.20, 61.30, "gfx", "contenido", None),
+    (37.50, 46.95, "gfx", "lista", None),
+    (57.85, 61.30, "gfx", "regalo", None),
     (61.30, END,   "gfx", "precio", None),
 ]
-T = lambda t: t + VOFF  # tiempo de la voz -> tiempo del vídeo
+T = lambda t: V(t) + VOFF  # tiempo de la voz original -> tiempo del vídeo
 
 # ---------------------------------------------------------------- utilidades de dibujo
 def ease(x):
@@ -247,7 +252,26 @@ def gfx_precio(d):
         return im
     return frame
 
-GFX = {"movil": gfx_movil, "lista": gfx_lista, "contenido": gfx_contenido, "precio": gfx_precio}
+def gfx_regalo(d):
+    bg = cream_bg()
+    cart = CARTAS.resize((470, int(470 * CARTAS.height / CARTAS.width)), Image.LANCZOS).convert("RGBA")
+    cart, cpad = shadowed(rounded(cart, 12), 26, (0, 20), 120)
+    pill = Image.new("RGBA", (420, 96), (0, 0, 0, 0)); pd = ImageDraw.Draw(pill)
+    pd.rounded_rectangle((0, 0, 419, 95), 48, fill=GOLD + (255,)); pd.text((210, 48), "DE REGALO", font=font("Black", 52), fill="white", anchor="mm")
+    title = text_sprite("Cartas de conexión", font("Black", 76), BROWN)
+    sub = text_sprite("incluidas con tu eBook", font("SemiBold", 46), SOFT)
+    cy = 300 + (cart.height - 2 * cpad) / 2
+    def frame(t):
+        im = bg.copy()
+        pop(im, pill, (W / 2, 190), t, 0.0, 0.4)
+        pop(im, cart, (W / 2, cy + 20), t, 0.15, 0.5)
+        y = 300 + cart.height - 2 * cpad + 60
+        appear(im, title, (W / 2 - title.width / 2, y), t, 0.9)
+        appear(im, sub, (W / 2 - sub.width / 2, y + 110), t, 1.3)
+        return im
+    return frame
+
+GFX = {"movil": gfx_movil, "lista": gfx_lista, "contenido": gfx_contenido, "regalo": gfx_regalo, "precio": gfx_precio}
 
 def render_gfx(name, d, out):
     s, e = T(d[0]) if d[0] > 0 else 0.0, T(d[1]) if d[1] < END else END
@@ -343,8 +367,9 @@ Style: SubDark,Inter ExtraBold,88,&H001F2A3A,&H001F2A3A,&H00E8F4FB,&H00000000,-1
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     ev = []
-    for i, (txt, s, e, hls) in enumerate(SUBS):
-        nxt = SUBS[i + 1][1] if i + 1 < len(SUBS) else None
+    subs = [x for x in SUBS if not (CUT[0] < x[1] < CUT[1])]
+    for i, (txt, s, e, hls) in enumerate(subs):
+        nxt = subs[i + 1][1] if i + 1 < len(subs) else None
         e = e if e is not None else nxt
         dark = any(a <= s < b for a, b in GFX_SPANS)
         hc, nc = ("&H1E8FC8&", "&H1F2A3A&") if dark else ("&H00E1FF&", "&HFFFFFF&")
@@ -382,7 +407,9 @@ def make_music(out):
 
 # ---------------------------------------------------------------- final
 def final():
-    run(f"ffmpeg -v error -y -i '{VOZ_SRC}' -af \"loudnorm=I=-15:TP=-1.5:LRA=11,aformat=channel_layouts=stereo,"
+    run(f"ffmpeg -v error -y -i '{VOZ_SRC}' -filter_complex \"[0:a]atrim=0:{CUT[0]},afade=t=out:st={CUT[0]-0.03}:d=0.03,asetpts=PTS-STARTPTS[a];"
+        f"[0:a]atrim={CUT[1]},asetpts=PTS-STARTPTS,afade=t=in:d=0.03[b];[a][b]concat=n=2:v=0:a=1[o]\" -map \"[o]\" {BUILD}/voz_recortada.wav")
+    run(f"ffmpeg -v error -y -i {BUILD}/voz_recortada.wav -af \"loudnorm=I=-15:TP=-1.5:LRA=11,aformat=channel_layouts=stereo,"
         f"adelay={int(VOFF*1000)}|{int(VOFF*1000)},apad\" -ar 44100 -t {END:.2f} {BUILD}/voz.wav")
     make_music(f"{BUILD}/musica.wav")
     vf = f"ass={BUILD}/subs.ass"

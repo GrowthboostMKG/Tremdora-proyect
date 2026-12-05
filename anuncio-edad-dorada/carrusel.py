@@ -73,11 +73,9 @@ y = draw_rich(im, [("Lo que casi nadie hace:", M.BROWN)], M.font("Black", 66), 9
 draw_rich(im, [("apuntar los momentos… y", M.BROWN), ("vivirlos.", M.GOLD)], M.font("ExtraBold", 54), y + 8)
 im.convert("RGB").save(f"{OUT}/04.jpg", quality=95)
 
-# 5: qué incluye (sin el regalo)
-im = gfx_crop("contenido", 57.0, 70, 1.0, 120)
-d = ImageDraw.Draw(im)
-draw_rich(im, [("Para acompañarle con", M.BROWN), ("más calma, más conexión", M.GOLD), ("y menos culpa.", M.BROWN)],
-          M.font("ExtraBold", 54), 1020, maxw=900)
+# 5: el eBook en el móvil
+im = gfx_crop("movil", 37.0, 110, 1.0, 0)
+draw_rich(im, [("Tu eBook, al momento", M.BROWN), ("en tu móvil.", M.GOLD)], M.font("ExtraBold", 56), 1200, maxw=950)
 im.convert("RGB").save(f"{OUT}/05.jpg", quality=95)
 
 # 6: regalo

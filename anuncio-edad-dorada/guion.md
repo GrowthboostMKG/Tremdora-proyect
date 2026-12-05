@@ -14,7 +14,7 @@ Por eso creé Edad Dorada: un ebook para acompañarle con más calma, más conex
 
 ¿Lo que casi nadie hace? Apuntar los momentos que quieres vivir con él… y vivirlos, uno a uno, sin esperar.
 
-Dentro tienes veinte momentos para vivir juntos, un ritual diario de diez minutos, y alimentación y ejercicios adaptados a su edad. Y de regalo, las Cartas de conexión.
+Y de regalo, las Cartas de conexión.
 
 Toca el botón y descárgalo al momento, por solo diecinueve con noventa euros.
 
@@ -30,10 +30,16 @@ Toca el botón y descárgalo al momento, por solo diecinueve con noventa euros.
 | 4 | Bucle abierto | "Hay una cosa que casi nadie hace…" | Primer plano de ojos mirándolo |
 | 5 | Producto | "Por eso creé Edad Dorada…" | Mockup del eBook en el móvil (páginas reales) |
 | 6 | Cierre del bucle | "¿Lo que casi nadie hace?…" | Paseo lento al atardecer |
-| 7 | Contenido | "Dentro tienes veinte momentos…" | Páginas reales del eBook pasando + Cartas de conexión |
+| 7 | Regalo | "Y de regalo, las Cartas de conexión." | Gráfico de las Cartas de conexión |
 | 8 | Llamada a la acción | "Toca el botón…" | Mujer con su gato; texto "Edad Dorada · 19,90 €" |
 
-Duración estimada: ~55–60 s a ritmo tranquilo. No acelerar la voz.
+Duración final del vídeo: 1:04. No acelerar la voz.
+
+**Qué incluye cada opción (no prometer más en el anuncio):**
+- Solo eBook, 19,90 €: eBook Edad Dorada + Cartas de conexión de regalo.
+- Pack completo, 44,90 €: además, 20 momentos, ritual diario, alimentación y ejercicios.
+
+La frase "Dentro tienes veinte momentos… adaptados a su edad" se recortó del audio grabado, porque describe el pack.
 
 ## Subtítulos
 
