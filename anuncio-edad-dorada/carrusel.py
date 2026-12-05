@@ -97,6 +97,27 @@ d = ImageDraw.Draw(im)
 d.text((CW / 2, 1285), "Descárgalo hoy y haz que cada día cuente", font=M.font("ExtraBold", 44), fill=M.BROWN, anchor="ms")
 im.convert("RGB").save(f"{OUT}/07.jpg", quality=95)
 
-sheet = Image.new("RGB", (7 * 300, 375), "white")
-for i in range(7): sheet.paste(Image.open(f"{OUT}/{i+1:02d}.jpg").resize((300, 375)), (i * 300, 0))
+# 8: pack completo
+im = M.cream_bg().crop((0, 0, CW, CH))
+pack = Image.open(f"{M.IMG}/producto_pack.jpg").convert("RGB").crop((0, 200, 1080, 930))
+pack = pack.resize((CW, int(CW * pack.height / pack.width)), Image.LANCZOS).convert("RGBA")
+m = Image.new("L", pack.size, 255); md = ImageDraw.Draw(m)
+for i in range(90):
+    md.line((0, pack.height - 1 - i, CW, pack.height - 1 - i), fill=int(255 * i / 90)); md.line((0, i, CW, i), fill=int(255 * i / 90))
+pack.putalpha(m); im.alpha_composite(pack, (0, 170))
+d = ImageDraw.Draw(im)
+d.text((CW / 2, 70), "¿Quieres ir más allá?", font=M.font("Black", 66), fill=M.BROWN, anchor="mt")
+d.text((CW / 2, 150), "Pack Completo: la colección entera", font=M.font("SemiBold", 42), fill=M.SOFT, anchor="mt")
+y = 170 + pack.height + 10
+for txt in ("20 Momentos para vivir juntos", "Diario de Bienestar Senior y Plan de 8 semanas", "Nutrición Dorada: recetas y ejercicios"):
+    d.text((95, y), "+", font=M.font("Black", 46), fill=M.GOLD, anchor="lt")
+    d.text((140, y + 2), txt, font=M.font("SemiBold", 40), fill=M.BROWN, anchor="lt"); y += 62
+pr = Image.new("RGBA", (560, 120), (0, 0, 0, 0)); pd = ImageDraw.Draw(pr)
+pd.rounded_rectangle((0, 0, 559, 119), 60, fill=(201, 87, 63, 255))
+pd.text((280, 60), "44,90 €", font=M.font("Black", 76), fill="white", anchor="mm")
+pr, pp = M.shadowed(pr, 18, (0, 10), 110); im.alpha_composite(pr, (int(CW / 2 - pr.width / 2), y + 25 - pp))
+im.convert("RGB").save(f"{OUT}/08.jpg", quality=95)
+
+sheet = Image.new("RGB", (8 * 300, 375), "white")
+for i in range(8): sheet.paste(Image.open(f"{OUT}/{i+1:02d}.jpg").resize((300, 375)), (i * 300, 0))
 sheet.save(f"{M.BUILD}/carrusel_sheet.jpg"); print("OK")

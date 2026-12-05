@@ -239,7 +239,13 @@ def gfx_precio(d):
     pd.text((260, 78), "19,90 €", font=font("Black", 96), fill="white", anchor="mm")
     price, ppad = shadowed(price, 20, (0, 12), 120)
     sub = text_sprite("eBook + Cartas de regalo · descarga inmediata", font("SemiBold", 40), SOFT)
-    t_price = T(65.34); t_sub = T(62.68)
+    t_price = T(65.34); t_sub = T(62.68); t_pack = T(68.02)
+    pk = Image.new("RGBA", (760, 92), (0, 0, 0, 0)); kd = ImageDraw.Draw(pk)
+    kd.rounded_rectangle((0, 0, 759, 91), 46, fill=(255, 252, 245, 255), outline=GOLD + (255,), width=4)
+    f1, f2 = font("SemiBold", 40), font("ExtraBold", 42)
+    a_, b_ = "o el Pack Completo por ", "44,90 €"
+    x_ = (760 - f1.getlength(a_) - f2.getlength(b_)) / 2
+    kd.text((x_, 46), a_, font=f1, fill=BROWN, anchor="lm"); kd.text((x_ + f1.getlength(a_), 46), b_, font=f2, fill=(201, 87, 63), anchor="lm")
     n = END - d[0]
     def frame(t):
         tt = t + d[0]
@@ -249,6 +255,7 @@ def gfx_precio(d):
         im = im.crop((ox, oy, ox + W, oy + H))
         appear(im, sub, (W / 2 - sub.width / 2, 1225), tt, t_sub)
         pop(im, price, (W / 2, 1105), tt, t_price, 0.45)
+        appear(im, pk, (W / 2 - pk.width / 2, 1290), tt, t_pack, 0.6)
         return im
     return frame
 
