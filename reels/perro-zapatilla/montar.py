@@ -10,7 +10,7 @@ SRC = f"{U}/b2f29cee-Perro_solo_en_casa_.mp3"
 TMP = "/tmp/claude-0/s/761279191584/scratchpad/reel"
 os.makedirs(f"{TMP}/seg", exist_ok=True)
 FPS = 30
-TAIL = 1.3
+TAIL = 2.4
 CAP_BIG, CAP_SMALL = 0.34, 0.12       # pausa máxima entre frases / dentro de frase
 CUT = (36.33, 41.95)                   # "Va a la puerta. Se oye el ascensor. No eres tú."
 ALL = "--all" in sys.argv
@@ -127,8 +127,7 @@ SEG = [
  (49.98, "3721a378", "img", 0,   "slowin", None),            # perro en la oscuridad (tensión)
  (52.92, "81fc5587", "img", 0,   "in",     None),            # zapatilla mordisqueada
  (55.50, "495fdcb0", "vid", 0.5, "gentle", None),            # golden castigado de cara a la pared
- (57.20, "1f152d2d", "vid", 0,   "in",     None),            # cachorro de pastor alemán
- (59.68, "143152c5", "img", 0,   "slowin", None),            # dormido sobre la ropa del dueño (clímax)
+ (57.20, "143152c5", "img", 0,   "slowin", None),            # dormido sobre la ropa del dueño (clímax)
  (62.72, "suecia",   "gfx", 0,   None,     None),            # GRÁFICO 3
  (74.32, "3dbf5aac", "vid", 0,   "in",     "1206:1506:0:558"),  # golden en la ventana
  (78.52, "7bb61b84", "vid", 0,   "gentle", "1182:1682:12:0"),   # cachorro con la zapatilla
@@ -137,7 +136,7 @@ SEG = [
  (85.82, "c81e0fd1", "vid", 0,   "gentle", None),            # abrazo
  (88.74, "99ae4f3b", "vid", 0,   "gentle", None),            # chihuahua durmiendo
  (91.42, "635a8cae", "vid", 0,   "gentle", None),            # perro panza arriba en su cama
- (94.28, "0001d111", "vid", 0,   "gentle", None),            # bulldog dormido
+ (94.28, "EBOOK",    "ebook", 0, "slowin", None),            # portada del eBook Hogar en Calma
 ]
 GFX_SPANS = []
 def zexpr(kind, n):
@@ -158,7 +157,7 @@ for k, (o, f, kind, ss, zm, crop) in enumerate(SEG):
               "hora": {"start": r(31.5), "late": r(33.68)},
               "suecia": {"labels": r(66.94), "b2h": r(68.78), "b30": r(72.32)}}[f]
         print(k, f, f"{d:.2f}s", "OK" if GF.render(f, d, EV, out) == 0 else "FAIL"); continue
-    p = glob.glob(f"{U}/{f}*")[0]
+    p = "/tmp/claude-0/s/761279191584/scratchpad/ebook_hogar_en_calma.png" if f == "EBOOK" else glob.glob(f"{U}/{f}*")[0]
     zp = f"zoompan=z='{zexpr(zm, n)}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps={FPS}"
     pre = f"crop={crop}," if crop else ""
     if kind in ("vid", "fitv"):
@@ -168,7 +167,10 @@ for k, (o, f, kind, ss, zm, crop) in enumerate(SEG):
         base = f"{pre}setpts={slow:.4f}*(PTS-STARTPTS),fps={FPS}"
     else:
         inp = f"-loop 1 -framerate {FPS} -i '{p}'"; base = f"{pre}fps={FPS}"
-    if kind in ("fit", "fitv"):
+    if kind == "ebook":
+        vf = (f"{base},split[a][b];[a]{cov},boxblur=40:3,eq=brightness=-0.02[bg];[b]scale=930:-2[fg];"
+              f"[bg][fg]overlay=(W-w)/2:430,{zp},{grade},setsar=1")
+    elif kind in ("fit", "fitv"):
         vf = (f"{base},split[a][b];[a]{cov},boxblur=30:3,eq=brightness=-0.06[bg];[b]scale=1000:-2[fg];"
               f"[bg][fg]overlay=(W-w)/2:(H-h)/2-120,{zp},{grade},setsar=1")
     else:
