@@ -11,7 +11,7 @@ TMP = "/tmp/claude-0/s/761279191584/scratchpad/reel"
 os.makedirs(f"{TMP}/seg", exist_ok=True)
 FPS = 30
 TAIL = 2.4
-CAP_BIG, CAP_SMALL = 0.50, 0.18       # pausa máxima entre frases / dentro de frase
+CAP_BIG, CAP_SMALL = 0.43, 0.16       # pausa máxima entre frases / dentro de frase
 CUT = (36.33, 41.95)                   # "Va a la puerta. Se oye el ascensor. No eres tú."
 ALL = "--all" in sys.argv
 
