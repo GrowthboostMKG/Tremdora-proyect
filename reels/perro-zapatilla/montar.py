@@ -11,7 +11,7 @@ TMP = "/tmp/claude-0/s/761279191584/scratchpad/reel"
 os.makedirs(f"{TMP}/seg", exist_ok=True)
 FPS = 30
 TAIL = 2.4
-CAP_BIG, CAP_SMALL = 0.34, 0.12       # pausa máxima entre frases / dentro de frase
+CAP_BIG, CAP_SMALL = 0.50, 0.18       # pausa máxima entre frases / dentro de frase
 CUT = (36.33, 41.95)                   # "Va a la puerta. Se oye el ascensor. No eres tú."
 ALL = "--all" in sys.argv
 
@@ -110,7 +110,6 @@ SEG = [
  (0.00,  "a782ca59", "img", 0,   "in",     None),            # cachorro frente a la puerta (gancho)
  (2.56,  "2a076cf3", "vid", 0,   "in",     None),            # perro blanco tumbado en la puerta
  (5.50,  "f6812325", "img", 0,   "slowin", None),            # perro de espaldas mirando la puerta
- (7.86,  "3f323b46", "vid", 0,   "in",     None),            # ojos del perro tricolor
  (10.60, "42095370", "fit", 0,   "in",     None),            # perro mirando el reloj de pared
  (13.32, "6f5826fe", "img", 0,   "in",     None),            # salchicha oliendo el despertador
  (15.96, "8fceb9b0", "vid", 0,   "in",     None),            # nariz del shiba
@@ -123,7 +122,6 @@ SEG = [
  (41.86, "d3d36c80", "img", 0,   "in",     None),            # golden con la zapatilla en la boca
  (44.16, "0452406f", "img", 0,   "in",     None),            # hocico en la zapatilla
  (45.78, "719858c9", "img", 0,   "in",     None),            # cachorro en su cama con el zapato
- (47.84, "40803d1d", "img", 0,   "slowin", None),            # cachorro con la chancla
  (49.98, "3721a378", "img", 0,   "slowin", None),            # perro en la oscuridad (tensión)
  (52.92, "81fc5587", "img", 0,   "in",     None),            # zapatilla mordisqueada
  (55.50, "495fdcb0", "vid", 0.5, "gentle", None),            # golden castigado de cara a la pared
