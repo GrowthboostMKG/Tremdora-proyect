@@ -9,8 +9,24 @@ from PIL import ImageEnhance, ImageFilter
 src = Image.open(f"{M.IMG}/06_sofa_mujer_perro_gato.png").convert("RGB")
 src = src.resize((CW, int(CW * src.height / src.width)), Image.LANCZOS)
 # tono cálido dorado, como el resto de piezas de Edad Dorada
-src = Image.blend(src, Image.new("RGB", src.size, (255, 196, 120)), 0.10)
-src = ImageEnhance.Color(src).enhance(1.08)
+import numpy as np
+a = np.asarray(src).astype(float) / 255
+# curvas cálidas tipo "golden hour": más rojo/amarillo, menos azul, sombras ambar
+a[..., 0] = a[..., 0] ** 0.86
+a[..., 1] = a[..., 1] ** 1.02
+a[..., 2] = a[..., 2] ** 1.45
+h, w = a.shape[:2]
+yy, xx = np.mgrid[0:h, 0:w]
+# luz de ventana entrando desde arriba a la izquierda
+glow = np.clip(1 - np.sqrt(((xx - w * 0.05) / w) ** 2 + ((yy - h * 0.18) / h) ** 2) * 1.5, 0, 1)[..., None] ** 1.6
+a = 1 - (1 - a) * (1 - glow * np.array([0.55, 0.36, 0.10]))
+# viñeta suave
+vig = 1 - 0.30 * np.clip(np.sqrt(((xx - w / 2) / w) ** 2 + ((yy - h * 0.45) / h) ** 2) * 1.6 - 0.35, 0, 1)[..., None]
+a = a * vig
+src = Image.fromarray((a.clip(0, 1) * 255).astype(np.uint8))
+src = ImageEnhance.Color(src).enhance(1.30)
+src = ImageEnhance.Contrast(src).enhance(1.16)
+src = ImageEnhance.Brightness(src).enhance(0.95)
 TOP = 110  # bajamos la foto para que el titular no tape la cara; arriba, la pared/cortina difuminada
 photo = Image.new("RGB", (CW, CH)); photo.paste(src, (0, TOP))
 ext = src.crop((0, 0, CW, 40)).resize((CW, TOP + 40)).filter(ImageFilter.GaussianBlur(18))
