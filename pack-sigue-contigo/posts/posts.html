@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Montserrat:wght@600;700&family=Parisienne&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2f2018;--red:#b8442f;--acc:#b0603f;--brown:#4a2c1d;--gold:#d9a441}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ccc;display:flex;flex-direction:column;gap:40px;padding:40px}
+.post{width:1080px;height:1350px;position:relative;overflow:hidden;background:url(bg.jpg) center/cover;font-family:'Cormorant Garamond',serif;color:var(--ink)}
+.post:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(255,250,242,.75),rgba(255,250,242,0) 65%)}
+.post>*{position:absolute;left:0;right:0}
+.kick{top:30px;text-align:center;font-family:Montserrat,sans-serif;font-weight:700;font-size:21px;letter-spacing:.11em;color:var(--red)}
+.title{top:52px;text-align:center;font-family:'Playfair Display',serif;font-weight:800;font-size:104px;line-height:1.05;letter-spacing:-.01em}
+.title em{font-style:italic;color:var(--acc);font-weight:700}
+.orn{top:178px;display:flex;justify-content:center;align-items:center;gap:14px;color:var(--red)}
+.orn i{display:block;width:110px;height:1.5px;background:#c9a98f}
+.sub{top:200px;text-align:center;font-style:italic;font-weight:600;font-size:36px;color:#3a2a22}
+.book{position:absolute;filter:drop-shadow(0 22px 22px rgba(70,40,20,.28)) drop-shadow(0 4px 6px rgba(70,40,20,.2))}
+.pedestal{position:absolute;border-radius:50%;background:radial-gradient(ellipse at 50% 35%,#fffaf2,#ecdcc8 70%,#dcc6ad);box-shadow:0 18px 30px rgba(90,60,30,.18)}
+/* cinta regalo */
+.ribbon{position:absolute;height:74px;display:flex;align-items:center;justify-content:center}
+.ribbon .tail{position:absolute;top:16px;width:120px;height:52px;background:linear-gradient(180deg,#f3d27a,#c98d2c 60%,#a8701c)}
+.ribbon .tail.l{left:-60px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,22% 50%)}
+.ribbon .tail.r{right:-60px;clip-path:polygon(0 0,100% 0,78% 50%,100% 100%,0 100%)}
+.ribbon .box{position:relative;z-index:2;height:74px;padding:0 34px 0 26px;border-radius:12px;background:linear-gradient(180deg,#d4573a,#a8321f);border:3px solid #e9bf5b;box-shadow:0 8px 16px rgba(100,30,10,.3);display:flex;align-items:center;gap:16px;color:#fff;font-family:Montserrat,sans-serif}
+.ribbon .box b{display:block;font-size:34px;letter-spacing:.06em;line-height:1}
+.ribbon .box span{display:block;font-size:15px;letter-spacing:.1em;margin-top:4px}
+.ribbon svg{width:40px;height:40px}
+.rays{position:absolute;width:70px;height:110px}
+/* barra */
+.bar{background:var(--brown);border-radius:70px;margin:0 50px;padding:20px 40px 18px;text-align:center;color:#fff;box-shadow:0 10px 24px rgba(60,30,15,.25)}
+.bar p{font-style:italic;font-weight:500;font-size:31px;line-height:1.25}
+.bar small{display:block;margin-top:8px;font-family:Montserrat,sans-serif;font-weight:600;font-size:17px;letter-spacing:.14em;color:var(--gold)}
+.pill{background:rgba(255,246,236,.92);border-radius:60px;margin:0 50px;padding:18px 30px 16px;text-align:center;box-shadow:0 6px 18px rgba(90,60,30,.1)}
+.pill p{font-size:38px;font-style:italic;font-weight:600}
+.pill p b{font-style:normal;color:var(--red);font-family:'Playfair Display',serif;font-weight:700}
+.pill small{display:block;margin-top:4px;font-family:Montserrat,sans-serif;font-weight:700;font-size:18px;letter-spacing:.1em;color:var(--red)}
+/* iconos */
+.icons{display:grid;grid-template-columns:repeat(4,1fr);margin:0 50px}
+.icons div{text-align:center;border-right:2px solid #d9bfa6;padding:0 6px;font-family:Montserrat,sans-serif;font-weight:700;font-size:17px;letter-spacing:.06em;line-height:1.3;color:#2a1a12}
+.icons div:last-child{border-right:0}
+.icons .c{width:86px;height:86px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center}
+.icons svg{width:46px;height:46px}
+.sign{line-height:1.15;display:flex;align-items:center;justify-content:center;gap:28px;font-family:Parisienne,cursive;font-size:48px;color:#2a1a12}
+.sign i{display:block;width:90px;height:1.5px;background:#5a4338}
+.heart{text-align:center;color:#c8352a;font-size:30px;line-height:1}
+.tag{text-align:center;font-size:30px;font-weight:600;line-height:1.25;color:#2f2018}
+/* tarjeta frecuencia */
+.freq{position:absolute;background:linear-gradient(180deg,#fffaf2,#f4e8d8);border:1px solid #e1cdb5;border-radius:6px;box-shadow:0 18px 26px rgba(70,40,20,.25);text-align:center;padding:40px 20px}
+.freq:before{content:'';position:absolute;inset:10px;border:1.5px solid #d8bfa2;border-radius:3px}
+.freq .k{font-family:Montserrat,sans-serif;font-weight:700;color:var(--red);font-size:20px;letter-spacing:.14em;line-height:1.3}
+.freq .k:after{content:'';display:block;width:60px;height:2px;background:#c9a98f;margin:14px auto 18px}
+.freq .t{font-size:44px;line-height:1.05;font-weight:600}
+.freq .t em{color:var(--acc)}
+.freq svg{width:120px;height:110px;margin-top:22px}
+.freq .s{font-size:21px;font-style:italic;color:#6b5a52;margin-top:12px;line-height:1.2}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <symbol id="gift" viewBox="0 0 24 24"><g fill="#fff"><rect x="3" y="9" width="18" height="4" rx=".6"/><rect x="4.5" y="13" width="15" height="8" rx=".6"/></g><rect x="11" y="9" width="2" height="12" fill="#c0412a"/><path d="M12 9c-1-3-5-5-6-2.6C5 8.5 9 9 12 9zm0 0c1-3 5-5 6-2.6C19 8.5 15 9 12 9z" fill="none" stroke="#fff" stroke-width="1.6"/></symbol>
+  <symbol id="paw" viewBox="0 0 24 24"><g fill="#3a1f14"><ellipse cx="6" cy="10" rx="2.2" ry="2.8"/><ellipse cx="10" cy="6" rx="2.2" ry="2.9"/><ellipse cx="14.5" cy="6" rx="2.2" ry="2.9"/><ellipse cx="18.4" cy="10" rx="2.2" ry="2.8"/><path d="M12.2 11.2c-3 0-6 4.3-6 6.6 0 2 1.7 2.6 3.2 2.2 1-.3 1.9-.7 2.8-.7s1.8.4 2.8.7c1.5.4 3.2-.2 3.2-2.2 0-2.3-3-6.6-6-6.6z"/></g></symbol>
+  <symbol id="hrt" viewBox="0 0 24 24"><path fill="#d0362c" d="M12 21s-8-5.2-8-11.2C4 6.6 6.4 4.5 9 4.5c1.4 0 2.4.6 3 1.6.6-1 1.6-1.6 3-1.6 2.6 0 5 2.1 5 5.3C20 15.8 12 21 12 21z"/></symbol>
+  <symbol id="leaf" viewBox="0 0 24 24"><path fill="#2e8a4e" d="M20 3C9 3 4 8.5 4 15c0 1.6.4 3 1 4.2C6.5 13 10 9.5 15 7.5 10.8 10.4 8 14.2 6.6 20.2 8 21 9.4 21.3 11 21.3 17.5 21.3 21 15 20 3z"/></symbol>
+  <symbol id="house" viewBox="0 0 24 24"><path fill="none" stroke="#c8352a" stroke-width="2.2" stroke-linejoin="round" d="M3 11.5 12 4l9 7.5M5.5 9.6V20h13V9.6"/><path fill="#c8352a" d="M10 20v-5.3a2 2 0 0 1 4 0V20z"/></symbol>
+  <symbol id="rays" viewBox="0 0 70 110"><g stroke="#e0a63a" stroke-width="9" stroke-linecap="round"><path d="M10 14 40 38"/><path d="M6 56h38"/><path d="M10 98 40 74"/></g></symbol>
+  <symbol id="phones" viewBox="0 0 120 110"><path d="M18 70V58a42 42 0 0 1 84 0v12" fill="none" stroke="#3a1f14" stroke-width="9" stroke-linecap="round"/><rect x="10" y="62" width="22" height="40" rx="8" fill="#3a1f14"/><rect x="88" y="62" width="22" height="40" rx="8" fill="#3a1f14"/><path fill="#d0362c" d="M60 100s-18-11-18-23c0-6 4.5-10 9.5-10 3.6 0 6.5 2 8.5 5 2-3 4.9-5 8.5-5 5 0 9.5 4 9.5 10 0 12-18 23-18 23z"/></symbol>
+ </defs>
+</svg>
+
+<!-- ICONOS reutilizables -->
+<template id="icons"><div class="icons">
+ <div><div class="c" style="background:#f3e3d0"><svg><use href="#paw"/></svg></div>ACOMPAÑAMIENTO<br>REAL</div>
+ <div><div class="c" style="background:#f8d9d2"><svg><use href="#hrt"/></svg></div>PARA TODA<br>LA FAMILIA</div>
+ <div><div class="c" style="background:#d6e8d8"><svg><use href="#leaf"/></svg></div>EJERCICIOS<br>SENCILLOS</div>
+ <div><div class="c" style="background:#f6ddc6"><svg><use href="#house"/></svg></div>UN RECUERDO<br>QUE PERDURA</div>
+</div></template>
+
+<!-- ============ POST 1 · COLECCIÓN COMPLETA ============ -->
+<section class="post" id="p1">
+ <div class="kick">GUÍA COMPLETA PARA ACOMPAÑAR LA PÉRDIDA DE TU MASCOTA</div>
+ <div class="title">Sigue <em>contigo</em></div>
+ <div class="orn"><i></i><svg width="22" height="22"><use href="#hrt"/></svg><i></i></div>
+ <div class="sub">La colección completa — 4 libros, un cuento y una Frecuencia de consuelo</div>
+
+ <div style="top:250px;height:560px">
+  <img class="book" src="../mockups/libro3d_sigue.png"    style="left:52px;top:0;height:420px">
+  <img class="book" src="../mockups/libro3d_diario.png"   style="left:300px;top:0;height:420px">
+  <img class="book" src="../mockups/libro3d_30dias.png"   style="left:548px;top:0;height:420px">
+  <img class="book" src="../mockups/libro3d_historia.png" style="left:796px;top:0;height:420px">
+ </div>
+ <div style="top:515px;height:400px">
+  <img class="book" src="../mockups/libro3d_cuento.png" style="left:310px;top:0;height:380px">
+  <div class="freq" style="left:555px;top:20px;width:225px;height:345px;padding-top:34px">
+   <div class="k">RECURSO<br>INCLUIDO</div>
+   <div class="t">Frecuencia<br><em>de consuelo</em></div>
+   <svg viewBox="0 0 120 110"><use href="#phones"/></svg>
+  </div>
+ </div>
+ <div class="ribbon" style="top:872px"><span class="tail l" style="left:calc(50% - 250px)"></span><span class="tail r" style="right:calc(50% - 250px)"></span>
+  <div class="box"><svg><use href="#gift"/></svg><div><b>REGALO</b><span>CUENTO INCLUIDO EN EL PACK</span></div></div></div>
+ <div class="bar" style="top:956px">
+  <p>eBook completo · Diario del Oleaje · 30 días contigo · Su historia<br>Cuando un amigo se va (cuento para niños) · Frecuencia de consuelo</p>
+  <small>PSICOLOGÍA + TERNURA PARA ACOMPAÑAR TU DUELO</small>
+ </div>
+ <div class="ic" style="top:1112px"></div>
+ <div class="sign" style="top:1262px"><i></i>Porque el amor se queda<i></i></div>
+</section>
+
+<!-- ============ POST 2 · EBOOK + CUENTO ============ -->
+<section class="post" id="p2">
+ <div class="kick">GUÍA COMPLETA PARA ACOMPAÑAR LA PÉRDIDA DE TU MASCOTA</div>
+ <div class="title">Sigue <em>contigo</em></div>
+ <div class="orn"><i></i><svg width="22" height="22"><use href="#hrt"/></svg><i></i></div>
+ <div class="sub">eBook completo + Cuento para niños de regalo</div>
+
+ <div style="top:258px;height:640px">
+  <div class="pedestal" style="left:150px;top:520px;width:800px;height:120px"></div>
+  <img class="book" src="../mockups/libro3d_sigue.png" style="left:190px;top:0;height:590px">
+  <img class="book" src="../mockups/libro3d_cuento.png" style="left:600px;top:170px;height:420px">
+  <div class="ribbon" style="left:596px;right:auto;width:260px;top:520px"><span class="tail l" style="left:-40px"></span><span class="tail r" style="right:-40px"></span>
+   <div class="box" style="height:64px;padding:0 22px 0 18px"><svg><use href="#gift"/></svg><div><b style="font-size:28px">REGALO</b><span style="font-size:13px">INCLUIDO</span></div></div></div>
+ </div>
+ <div class="heart" style="top:874px"><svg width="30" height="30"><use href="#hrt"/></svg></div>
+ <div class="tag" style="top:902px">Comprensión, práctica y ternura<br>para atravesar el duelo y recordarla con amor.</div>
+ <div class="pill" style="top:988px">
+  <p><b>Incluye:</b> Sigue contigo · Cuando un amigo se va de regalo</p>
+  <small>PSICOLOGÍA + TERNURA PARA ACOMPAÑAR TU DUELO</small>
+ </div>
+ <div class="ic" style="top:1116px"></div>
+ <div class="sign" style="top:1262px"><i></i>Porque el amor se queda<i></i></div>
+</section>
+
+<!-- ============ POST 3 · PACK ============ -->
+<section class="post" id="p3">
+ <div class="kick">GUÍA COMPLETA PARA ACOMPAÑAR LA PÉRDIDA DE TU MASCOTA</div>
+ <div class="title">Sigue <em>contigo</em></div>
+ <div class="orn"><i></i><svg width="22" height="22"><use href="#hrt"/></svg><i></i></div>
+ <div class="sub">La colección completa — todo lo que necesitas para acompañar tu duelo</div>
+
+ <div style="top:250px;height:660px">
+  <div class="pedestal" style="left:90px;top:560px;width:900px;height:110px"></div>
+  <img class="book" src="../mockups/libro3d_diario.png"   style="left:60px;top:200px;height:370px">
+  <img class="book" src="../mockups/libro3d_historia.png" style="left:802px;top:200px;height:370px">
+  <img class="book" src="../mockups/libro3d_30dias.png"   style="left:205px;top:130px;height:440px">
+  <img class="book" src="../mockups/libro3d_cuento.png"   style="left:616px;top:130px;height:440px">
+  <img class="book" src="../mockups/libro3d_sigue.png"    style="left:370px;top:0;height:600px">
+ </div>
+ <div class="ribbon" style="top:872px"><span class="tail l" style="left:calc(50% - 260px)"></span><span class="tail r" style="right:calc(50% - 260px)"></span>
+  <div class="box"><svg><use href="#gift"/></svg><div><b>REGALO</b><span>CUENTO INCLUIDO EN EL PACK</span></div></div></div>
+ <div class="bar" style="top:956px">
+  <p>eBook completo · Diario del Oleaje · 30 días contigo · Su historia<br>Cuando un amigo se va (cuento para niños) · Frecuencia de consuelo</p>
+  <small>PSICOLOGÍA + TERNURA PARA ACOMPAÑAR TU DUELO</small>
+ </div>
+ <div class="ic" style="top:1112px"></div>
+ <div class="sign" style="top:1262px"><i></i>Porque el amor se queda<i></i></div>
+</section>
+
+<script>
+const t=document.getElementById('icons');
+document.querySelectorAll('.ic').forEach(e=>e.appendChild(t.content.cloneNode(true)));
+</script>
+</body></html>
