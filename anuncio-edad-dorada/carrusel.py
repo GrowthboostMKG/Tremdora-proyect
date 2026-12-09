@@ -81,7 +81,7 @@ im.convert("RGB").save(f"{OUT}/05.jpg", quality=95)
 # 6: regalo
 im = M.cream_bg().crop((0, 0, CW, CH))
 cart = M.CARTAS.resize((520, int(520 * M.CARTAS.height / M.CARTAS.width)), Image.LANCZOS).convert("RGBA")
-cart, pad = M.shadowed(M.rounded(cart, 14), 26, (0, 20), 120)
+cart, pad = M.shadowed(cart, 26, (0, 20), 120)
 im.alpha_composite(cart, ((CW - cart.width) // 2, 300 - pad))
 d = ImageDraw.Draw(im)
 d.rounded_rectangle((CW / 2 - 200, 110, CW / 2 + 200, 200), 45, fill=M.GOLD)
@@ -92,9 +92,9 @@ d.text((CW / 2, y + 95), "incluidas con tu eBook", font=M.font("SemiBold", 46), 
 im.convert("RGB").save(f"{OUT}/06.jpg", quality=95)
 
 # 7: producto + precio
-im = gfx_crop("precio", 70.0, 40, 1.0, 0)
+im = gfx_crop("precio", 70.0, 140, 1.0, 0)
 d = ImageDraw.Draw(im)
-d.text((CW / 2, 1285), "Descárgalo hoy y haz que cada día cuente", font=M.font("ExtraBold", 44), fill=M.BROWN, anchor="ms")
+d.text((CW / 2, 1312), "Descárgalo hoy y haz que cada día cuente", font=M.font("ExtraBold", 44), fill=M.BROWN, anchor="ms")
 im.convert("RGB").save(f"{OUT}/07.jpg", quality=95)
 
 # 8: pack completo

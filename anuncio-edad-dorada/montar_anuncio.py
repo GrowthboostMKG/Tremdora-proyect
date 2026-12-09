@@ -119,10 +119,11 @@ def icon_circle(size, glyph):
     return im
 
 # ---------------------------------------------------------------- material de producto
-PROD = Image.open(f"{IMG}/producto_ebook_cartas.png").convert("RGB")
-EBOOK = PROD.crop((150, 600, 640, 1290))         # portada del eBook
-CARTAS = PROD.crop((625, 722, 1042, 1300))        # Cartas de conexión (regalo)
-PROD_ART = PROD.crop((0, 362, 1206, 1318))        # título + libros, sin subtítulos
+PROD = Image.open(f"{IMG}/producto_ebook_cartas.png").convert("RGB")   # portada antigua (ya no se usa)
+# Portada nueva (logo corazón TREMDORA), recortada sin fondo desde portada_nueva_fuente.jpg
+PACK_NEW = Image.open(f"{IMG}/portada_nueva_pack.png").convert("RGBA")    # eBook + Cartas
+CARTAS = Image.open(f"{IMG}/portada_nueva_cartas.png").convert("RGBA")    # Cartas de conexión (regalo)
+EBOOK = PACK_NEW
 
 # ---------------------------------------------------------------- gráficos
 def gfx_movil(d):
@@ -132,9 +133,9 @@ def gfx_movil(d):
     dd.rounded_rectangle((0, 0, pw - 1, ph - 1), 64, fill=(43, 33, 27, 255))
     sw, sh_ = pw - 36, ph - 36
     screen = Image.new("RGB", (sw, sh_), CREAM); sd = ImageDraw.Draw(screen)
-    cov = EBOOK.resize((sw - 60, int((sw - 60) * EBOOK.height / EBOOK.width)), Image.LANCZOS)
-    screen.paste(cov, (30, 90))
-    y = 90 + cov.height + 34
+    cov = EBOOK.resize((sw - 50, int((sw - 50) * EBOOK.height / EBOOK.width)), Image.LANCZOS)
+    screen.paste(cov, (25, 150), cov)
+    y = 150 + cov.height + 60
     t1 = font("ExtraBold", 40); sd.text((sw / 2, y), "Edad Dorada", font=t1, fill=BROWN, anchor="mt")
     sd.text((sw / 2, y + 54), "eBook + Cartas de conexión", font=font("SemiBold", 24), fill=SOFT, anchor="mt")
     sd.rounded_rectangle((50, y + 110, sw - 50, y + 180), 35, fill=GOLD)
@@ -208,7 +209,7 @@ def gfx_contenido(d):
         rows.append(r)
     t_rows = [T(48.36), T(50.92), T(53.00)]
     cart = CARTAS.resize((300, int(300 * CARTAS.height / CARTAS.width)), Image.LANCZOS).convert("RGBA")
-    cart, cpad = shadowed(rounded(cart, 10), 20, (0, 14), 110)
+    cart, cpad = shadowed(cart, 20, (0, 14), 110)
     gift = Image.new("RGBA", (520, 230), (0, 0, 0, 0)); gd = ImageDraw.Draw(gift)
     gd.rounded_rectangle((0, 0, 330, 74), 37, fill=GOLD); gd.text((165, 37), "DE REGALO", font=font("Black", 40), fill="white", anchor="mm")
     gd.text((4, 104), "Cartas de", font=font("ExtraBold", 56), fill=BROWN)
@@ -227,13 +228,9 @@ def gfx_contenido(d):
     return frame
 
 def gfx_precio(d):
-    art = PROD_ART.resize((W, int(W * PROD_ART.height / PROD_ART.width)), Image.LANCZOS).convert("RGBA")
-    m = Image.new("L", art.size, 255); md = ImageDraw.Draw(m)
-    for i in range(140):  # bordes arriba y abajo fundidos con el fondo
-        md.line((0, art.height - 1 - i, W, art.height - 1 - i), fill=int(255 * i / 140))
-        md.line((0, i, W, i), fill=min(255, int(255 * i / 60)))
-    art.putalpha(m)
-    base = cream_bg(); base.alpha_composite(art, (0, 90))
+    art = PACK_NEW.resize((800, int(800 * PACK_NEW.height / PACK_NEW.width)), Image.LANCZOS)
+    art, apad = shadowed(art, 30, (0, 22), 110)
+    base = cream_bg(); base.alpha_composite(art, (W // 2 - art.width // 2, 215 - apad))
     price = Image.new("RGBA", (520, 156), (0, 0, 0, 0)); pd = ImageDraw.Draw(price)
     pd.rounded_rectangle((0, 0, 519, 155), 78, fill=(201, 87, 63, 255))
     pd.text((260, 78), "19,90 €", font=font("Black", 96), fill="white", anchor="mm")
@@ -262,7 +259,7 @@ def gfx_precio(d):
 def gfx_regalo(d):
     bg = cream_bg()
     cart = CARTAS.resize((470, int(470 * CARTAS.height / CARTAS.width)), Image.LANCZOS).convert("RGBA")
-    cart, cpad = shadowed(rounded(cart, 12), 26, (0, 20), 120)
+    cart, cpad = shadowed(cart, 26, (0, 20), 120)
     pill = Image.new("RGBA", (420, 96), (0, 0, 0, 0)); pd = ImageDraw.Draw(pill)
     pd.rounded_rectangle((0, 0, 419, 95), 48, fill=GOLD + (255,)); pd.text((210, 48), "DE REGALO", font=font("Black", 52), fill="white", anchor="mm")
     title = text_sprite("Cartas de conexión", font("Black", 76), BROWN)
