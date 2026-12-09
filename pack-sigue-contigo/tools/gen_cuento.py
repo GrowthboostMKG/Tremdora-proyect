@@ -27,7 +27,7 @@ HISTORIA = [
 
 paginas = "".join(f'''
 <section class="chapter story"{' data-mark="p-h"' if i == 0 else ''}>
-  <div class="ill-img" style="background-image:url('../img/{img}.png')"></div>
+  <div class="ill-img" style="background-image:url('../img/{img}.jpg')"></div>
   <p>{a}</p><p>{b}</p>
 </section>''' for i, (img, a, b) in enumerate(HISTORIA))
 
@@ -47,7 +47,7 @@ html = f'''<!doctype html>
  .fillpage > .q:last-child .lines{{flex:1;height:auto}}
  .fillpage > .box:last-child, .fillpage > .lines:last-child{{flex:1;height:auto!important}}
  .kids .lines{{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 10mm,#cdb8a6 10mm,#cdb8a6 10.3mm)}}
- .cover-ill{{height:78mm;border-radius:4mm;background:url('../img/cuento_01.png') center 45%/cover;margin:4mm 0 2mm}}
+ .cover-ill{{height:78mm;border-radius:4mm;background:url('../img/cuento_01.jpg') center 45%/cover;margin:4mm 0 2mm}}
 </style>
 </head><body>
 {{{{DEFS}}}}
@@ -147,12 +147,12 @@ html = f'''<!doctype html>
 
 <section class="chapter color-page">
   <div class="kicker">Para colorear</div>
-  <img src="../img/colorear_1.png" alt="">
+  <img src="../img/colorear_1.jpg" alt="">
 </section>
 
 <section class="chapter color-page">
   <div class="kicker">Para colorear</div>
-  <img src="../img/colorear_2.png" alt="">
+  <img src="../img/colorear_2.jpg" alt="">
 </section>
 
 <section class="chapter">
