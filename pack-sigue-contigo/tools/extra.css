@@ -28,7 +28,7 @@
   .check::before { content:''; flex:0 0 4.2mm; height:4.2mm; border:1.3px solid var(--accent); border-radius:1mm; margin-top:.25em; }
   .tag { display:inline-block; align-self:center; font-size:8pt; letter-spacing:.2em; text-transform:uppercase; color:#fff; background:var(--accent); padding:.25em .9em .2em; border-radius:2em; }
   .center-page { height:165mm; display:flex; flex-direction:column; justify-content:center; text-align:center; }
-  .big-n { font-family:'Cormorant Garamond',serif; font-size:64pt; line-height:1; color:var(--accent); font-weight:500; }
+  .big-n { font-family:'Cormorant Garamond',serif; font-variant-numeric:lining-nums; font-size:64pt; line-height:1; color:var(--accent); font-weight:500; }
   .chart { width:100%; border-collapse:collapse; margin:.8em 0; font-size:9pt; }
   .chart td { border:1px solid #d9c6b2; height:7mm; text-align:center; color:var(--soft); }
   .chart td.lab { width:13mm; border:0; text-align:right; padding-right:2mm; }

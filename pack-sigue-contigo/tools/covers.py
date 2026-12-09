@@ -12,12 +12,12 @@ TPL = """<!doctype html><html lang="es"><head><meta charset="utf-8">
  .frame{position:absolute;inset:46px;border:2px solid var(--accent);opacity:.6}
  .frame::after{content:'';position:absolute;inset:12px;border:1px solid var(--accent);opacity:.6}
  .top{position:absolute;top:%(top)spx;left:80px;right:80px;text-align:center}
- .brand{font-family:'Cormorant Garamond',serif;letter-spacing:.42em;font-size:40px;color:var(--accent);text-transform:uppercase;padding-left:.42em}
+ .brand{font-family:'Cormorant Garamond',serif;font-weight:600;letter-spacing:.42em;font-size:48px;color:var(--accent);text-transform:uppercase;padding-left:.42em}
  .rule{color:var(--accent);font-size:30px;letter-spacing:.35em;margin:30px 0 8px;opacity:.8}
- .kick{display:inline-block;margin-top:26px;font-size:38px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);border:2px solid var(--accent);border-radius:60px;padding:10px 34px 8px}
+ .kick{display:inline-block;margin-top:26px;font-size:46px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);background:rgba(255,255,255,.55);border:3px solid var(--accent);border-radius:60px;padding:10px 34px 8px}
  h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:%(size)spx;line-height:.92;margin:24px 0 0;letter-spacing:-2px}
  h1 em{display:block;font-style:italic;font-weight:400;color:var(--accent)}
- .sub{font-style:italic;font-size:%(sub_size)spx;line-height:1.25;color:var(--soft);margin-top:40px}
+ .sub{font-style:italic;font-weight:500;font-size:%(sub_size)spx;line-height:1.22;color:#3a2f29;margin-top:40px}
 </style></head><body><div class="cover" id="cover">
  <div class="photo"></div><div class="frame"></div>
  <div class="top"><div class="brand">Tremdora</div><div class="rule">——— · ———</div>%(kick)s
@@ -26,7 +26,7 @@ TPL = """<!doctype html><html lang="es"><head><meta charset="utf-8">
 data = json.load(open(ROOT/'tools'/'covers.json'))
 for c in data:
     d = dict(accent=c.get('accent','#b0603f'), photo=c['photo'], photo_h=c.get('photo_h',1600), photo_pos=c.get('photo_pos','center'),
-             top=c.get('top',170), size=c.get('size',260), sub_size=c.get('sub_size',62),
+             top=c.get('top',170), size=c.get('size',260), sub_size=c.get('sub_size',88),
              t1=html.escape(c['t1']), t2=html.escape(c['t2']),
              kick=f'<div><span class="kick">{html.escape(c["kick"])}</span></div>' if c.get('kick') else '',
              sub=f'<div class="sub">{c["sub"]}</div>' if c.get('sub') else '')
