@@ -5,7 +5,7 @@
 :root{--ink:#2f2018;--red:#b8442f;--acc:#b0603f;--brown:#4a2c1d;--gold:#d9a441}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#ccc;display:flex;flex-direction:column;gap:40px;padding:40px}
-.post{width:1080px;height:1350px;position:relative;overflow:hidden;background:url(bg.jpg) center/cover;font-family:'Cormorant Garamond',serif;color:var(--ink)}
+.post{width:1080px;height:1350px;position:relative;overflow:hidden;background:url(bg_base.png) center/cover;font-family:'Cormorant Garamond',serif;color:var(--ink)}
 .post:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(255,250,242,.75),rgba(255,250,242,0) 65%)}
 .post>*{position:absolute;left:0;right:0}
 .kick{top:30px;text-align:center;font-family:Montserrat,sans-serif;font-weight:700;font-size:21px;letter-spacing:.11em;color:var(--red)}
@@ -55,6 +55,20 @@ body{background:#ccc;display:flex;flex-direction:column;gap:40px;padding:40px}
 .freq .t em{color:var(--acc)}
 .freq .qr{width:122px;height:122px;margin:12px auto 0;background:#fff;padding:8px;border-radius:8px;box-shadow:0 0 0 1.5px #d8bfa2}.freq .qr img{width:100%;height:100%;display:block}.freq .scan{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;font-family:Montserrat,sans-serif;font-weight:700;font-size:13px;letter-spacing:.06em;color:#3a1f14;white-space:nowrap}.freq .scan svg{width:26px;height:24px}
 .freq .s{font-size:21px;font-style:italic;color:#6b5a52;margin-top:12px;line-height:1.2}
+
+.ped{position:absolute}
+.ped .body{position:absolute;left:0;right:0;background:linear-gradient(90deg,#d5c1a7 0%,#efe3d3 30%,#f6ede1 48%,#e8d9c5 72%,#cdb79b 100%);box-shadow:0 26px 40px rgba(90,60,30,.22)}
+.ped .top{position:absolute;left:0;right:0;top:0;border-radius:50%;background:radial-gradient(ellipse at 45% 40%,#fffdf8 0%,#f5ecdf 55%,#e7d8c4 100%);box-shadow:inset 0 -3px 6px rgba(120,90,60,.15)}
+.cshadow{position:absolute;border-radius:50%;background:radial-gradient(ellipse,rgba(80,50,25,.35),rgba(80,50,25,0) 70%);filter:blur(4px)}
+.card{position:absolute;width:160px;height:226px;border-radius:12px;background:linear-gradient(150deg,#fffdf9 0%,#f6ecdf 100%);box-shadow:1px 1px 0 #e6d6c1,2px 2px 0 #d9c6ad,-8px 14px 18px rgba(70,40,20,.3);text-align:center;padding:16px 10px 0;z-index:6}
+.card:before{content:'';position:absolute;inset:6px;border:1px solid #dcc4a6;border-radius:8px}
+.card .k{font-family:Montserrat,sans-serif;font-weight:700;color:var(--red);font-size:9.5px;letter-spacing:.1em}
+.card .t{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:24px;line-height:1;margin-top:8px;color:#2f2018}
+.card .t em{color:var(--acc)}
+.card .qr{width:78px;height:78px;margin:9px auto 0;background:#fff;padding:5px;border-radius:5px;box-shadow:0 0 0 1px #dcc4a6}
+.card .qr img{width:100%;height:100%;display:block}
+.card .sc{font-family:Montserrat,sans-serif;font-weight:700;font-size:8.5px;letter-spacing:.04em;margin-top:8px;color:#3a1f14}
+.seal{position:absolute;width:104px;height:104px;z-index:7;filter:drop-shadow(0 5px 6px rgba(90,50,10,.35))}
 </style></head><body>
 
 <svg width="0" height="0" style="position:absolute">
@@ -79,6 +93,15 @@ body{background:#ccc;display:flex;flex-direction:column;gap:40px;padding:40px}
    <path d="M30 30 C50 18,70 22,84 40" stroke="#fff6d0" stroke-width="3" fill="none" opacity=".7"/>
    <path d="M170 30 C150 18,130 22,116 40" stroke="#fff6d0" stroke-width="3" fill="none" opacity=".7"/>
   </symbol>
+  <symbol id="sealS" viewBox="0 0 100 100">
+   <defs><radialGradient id="sg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff1b8"/><stop offset=".45" stop-color="#e2ae48"/><stop offset="1" stop-color="#a8701c"/></radialGradient></defs>
+   <path fill="url(#sg)" d="M100.00,50.00 L95.11,55.94 L98.30,62.94 L92.04,67.41 L93.30,75.00 L86.10,77.70 L85.36,85.36 L77.70,86.10 L75.00,93.30 L67.41,92.04 L62.94,98.30 L55.94,95.11 L50.00,100.00 L44.06,95.11 L37.06,98.30 L32.59,92.04 L25.00,93.30 L22.30,86.10 L14.64,85.36 L13.90,77.70 L6.70,75.00 L7.96,67.41 L1.70,62.94 L4.89,55.94 L0.00,50.00 L4.89,44.06 L1.70,37.06 L7.96,32.59 L6.70,25.00 L13.90,22.30 L14.64,14.64 L22.30,13.90 L25.00,6.70 L32.59,7.96 L37.06,1.70 L44.06,4.89 L50.00,0.00 L55.94,4.89 L62.94,1.70 L67.41,7.96 L75.00,6.70 L77.70,13.90 L85.36,14.64 L86.10,22.30 L93.30,25.00 L92.04,32.59 L98.30,37.06 L95.11,44.06Z"/>
+   <circle cx="50" cy="50" r="38" fill="none" stroke="#fff3c9" stroke-width="1.3" opacity=".9"/>
+   <circle cx="50" cy="50" r="34.5" fill="none" stroke="#9a6418" stroke-width=".8" opacity=".6"/>
+   <text x="50" y="49" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="15" fill="#5a330c" letter-spacing="1">REGALO</text>
+   <text x="50" y="63" text-anchor="middle" font-family="Montserrat" font-weight="600" font-size="7.5" fill="#5a330c" letter-spacing="1.2">INCLUIDO</text>
+   <path d="M38 70 l4 0 M58 70 l4 0" stroke="#5a330c" stroke-width="1"/>
+  </symbol>
  </defs>
 </svg>
 
@@ -96,25 +119,22 @@ body{background:#ccc;display:flex;flex-direction:column;gap:40px;padding:40px}
  <div class="title">Sigue <em>contigo</em></div>
  <div class="orn"><i></i><svg width="22" height="22"><use href="#hrt"/></svg><i></i></div>
  <div class="sub">La colección completa — 4 libros, un cuento y una Frecuencia de consuelo</div>
- <div style="top:248px;height:700px">
-  <img class="book" src="../mockups/libro3d_sigue_gordo.png" style="left:40px;top:0;height:450px">
-  <img class="book" src="../mockups/libro3d_diario.png"   style="left:300px;top:8px;height:440px">
-  <img class="book" src="../mockups/libro3d_30dias.png"   style="left:540px;top:8px;height:440px">
-  <img class="book" src="../mockups/libro3d_historia.png" style="left:780px;top:8px;height:440px">
-  <div class="glow" style="left:240px;top:300px;width:600px;height:420px"></div>
-  <svg class="rays" style="left:200px;top:440px"><use href="#rays"/></svg>
-  <svg class="rays" style="left:810px;top:440px;transform:scaleX(-1)"><use href="#rays"/></svg>
-  <img class="book" src="../mockups/libro3d_cuento.png" style="left:290px;top:262px;height:400px;z-index:3">
-  <svg class="bow" style="left:425px;top:212px;width:160px;height:108px;transform:rotate(20deg)"><use href="#bow"/></svg>
-  <div class="freq" style="left:550px;top:300px;width:240px;height:352px;z-index:4">
+ <div style="top:160px;height:780px">
+  <div class="ped" style="left:70px;top:560px;width:940px;height:155px"><div class="body" style="top:50px;height:105px;border-radius:0 0 50% 50%/0 0 50px 50px"></div><div class="top" style="height:100px"></div></div>
+  <img class="book" src="../mockups/libro3d_sigue_gordo.png" style="left:36px;top:122px;height:478px">
+  <img class="book" src="../mockups/libro3d_diario.png"   style="left:314px;top:138px;height:460px">
+  <img class="book" src="../mockups/libro3d_30dias.png"   style="left:552px;top:138px;height:460px">
+  <img class="book" src="../mockups/libro3d_historia.png" style="left:790px;top:138px;height:460px">
+  <div class="cshadow" style="left:350px;top:626px;width:460px;height:42px"></div>
+  <img class="book" src="../mockups/libro3d_cuento.png" style="left:376px;top:276px;height:372px;z-index:5">
+  <svg class="seal" style="left:520px;top:530px;transform:rotate(-12deg)"><use href="#sealS"/></svg>
+  <div class="card" style="left:596px;top:398px;transform:rotate(-4deg) scale(1.12);transform-origin:bottom left">
    <div class="k">RECURSO INCLUIDO</div>
    <div class="t">Frecuencia<br><em>de consuelo</em></div>
    <div class="qr"><img src="qr.svg" alt="QR"></div>
-   <div class="scan"><svg viewBox="0 0 120 110"><use href="#phones"/></svg>ESCANEA Y ESCUCHA</div>
+   <div class="sc">ESCANEA Y ESCUCHA</div>
   </div>
  </div>
- <div class="ribbon" style="top:872px;z-index:6"><span class="tail l" style="left:calc(50% - 260px)"></span><span class="tail r" style="right:calc(50% - 260px)"></span>
-  <div class="box"><svg><use href="#gift"/></svg><div><b>REGALO</b><span>CUENTO INCLUIDO EN EL PACK</span></div></div></div>
  <div class="bar" style="top:956px">
   <p>eBook completo · Diario del Oleaje · 30 días contigo · Su historia<br>Cuando un amigo se va (cuento para niños) · Frecuencia de consuelo</p>
   <small>PSICOLOGÍA + TERNURA PARA ACOMPAÑAR TU DUELO</small>
@@ -130,14 +150,11 @@ body{background:#ccc;display:flex;flex-direction:column;gap:40px;padding:40px}
  <div class="orn"><i></i><svg width="22" height="22"><use href="#hrt"/></svg><i></i></div>
  <div class="sub">eBook completo + Cuento para niños de regalo</div>
  <div style="top:256px;height:640px">
-  <div class="glow" style="left:430px;top:120px;width:560px;height:520px"></div>
-  <div class="pedestal" style="left:110px;top:540px;width:860px;height:120px"></div>
-  <img class="book" src="../mockups/libro3d_sigue_gordo.png" style="left:140px;top:0;height:610px">
-  <img class="book" src="../mockups/libro3d_cuento.png" style="left:545px;top:175px;height:440px">
-  <svg class="bow" style="left:700px;top:128px;width:180px;height:122px;transform:rotate(20deg)"><use href="#bow"/></svg>
-  <svg class="rays" style="left:870px;top:330px;transform:scaleX(-1)"><use href="#rays"/></svg>
-  <div class="ribbon" style="left:548px;right:auto;width:264px;top:540px;z-index:6"><span class="tail l" style="left:-46px"></span><span class="tail r" style="right:-46px"></span>
-   <div class="box" style="height:66px;padding:0 22px 0 18px"><svg><use href="#gift"/></svg><div><b style="font-size:30px">REGALO</b><span style="font-size:13px">INCLUIDO</span></div></div></div>
+  <div class="ped" style="left:130px;top:500px;width:820px;height:170px"><div class="body" style="top:55px;height:115px;border-radius:0 0 50% 50%/0 0 55px 55px"></div><div class="top" style="height:110px"></div></div>
+  <img class="book" src="../mockups/libro3d_sigue_gordo.png" style="left:205px;top:-6px;height:588px">
+  <div class="cshadow" style="left:520px;top:560px;width:300px;height:40px"></div>
+  <img class="book" src="../mockups/libro3d_cuento.png" style="left:548px;top:178px;height:404px;z-index:5">
+  <svg class="seal" style="left:705px;top:470px;width:120px;height:120px;transform:rotate(-12deg)"><use href="#sealS"/></svg>
  </div>
  <div class="heart" style="top:874px"><svg width="30" height="30"><use href="#hrt"/></svg></div>
  <div class="tag" style="top:902px">Comprensión, práctica y ternura<br>para atravesar el duelo y recordarla con amor.</div>
@@ -155,24 +172,22 @@ body{background:#ccc;display:flex;flex-direction:column;gap:40px;padding:40px}
  <div class="title">Sigue <em>contigo</em></div>
  <div class="orn"><i></i><svg width="22" height="22"><use href="#hrt"/></svg><i></i></div>
  <div class="sub">La colección completa — todo lo que necesitas para acompañar tu duelo</div>
- <div style="top:250px;height:700px">
-  <div class="pedestal" style="left:80px;top:540px;width:920px;height:110px"></div>
-  <img class="book" src="../mockups/libro3d_diario.png"   style="left:24px;top:60px;height:380px">
-  <img class="book" src="../mockups/libro3d_30dias.png"   style="left:196px;top:30px;height:400px">
-  <img class="book" src="../mockups/libro3d_historia.png" style="left:836px;top:60px;height:380px">
-  <div class="glow" style="left:180px;top:200px;width:720px;height:460px"></div>
-  <img class="book" src="../mockups/libro3d_sigue_gordo.png" style="left:372px;top:0;height:590px;z-index:2">
-  <div class="freq" style="left:110px;top:268px;width:220px;height:330px;z-index:4;transform:rotate(4deg)">
+ <div style="top:250px;height:690px">
+  <div class="ped" style="left:70px;top:560px;width:940px;height:155px"><div class="body" style="top:50px;height:105px;border-radius:0 0 50% 50%/0 0 50px 50px"></div><div class="top" style="height:100px"></div></div>
+  <img class="book" src="../mockups/libro3d_diario.png"   style="left:96px;top:222px;height:376px">
+  <img class="book" src="../mockups/libro3d_30dias.png"   style="left:220px;top:196px;height:400px">
+  <img class="book" src="../mockups/libro3d_historia.png" style="left:766px;top:196px;height:400px">
+  <img class="book" src="../mockups/libro3d_sigue_gordo.png" style="left:358px;top:28px;height:578px;z-index:3">
+  <div class="cshadow" style="left:640px;top:612px;width:240px;height:36px;z-index:4"></div>
+  <img class="book" src="../mockups/libro3d_cuento.png" style="left:654px;top:296px;height:338px;z-index:5">
+  <svg class="seal" style="left:782px;top:516px;transform:rotate(-12deg)"><use href="#sealS"/></svg>
+  <div class="card" style="left:232px;top:412px;transform:rotate(4deg)">
    <div class="k">RECURSO INCLUIDO</div>
    <div class="t">Frecuencia<br><em>de consuelo</em></div>
    <div class="qr"><img src="qr.svg" alt="QR"></div>
-   <div class="scan"><svg viewBox="0 0 120 110"><use href="#phones"/></svg>ESCANEA Y ESCUCHA</div>
+   <div class="sc">ESCANEA Y ESCUCHA</div>
   </div>
-  <img class="book" src="../mockups/libro3d_cuento.png" style="left:680px;top:215px;height:385px;z-index:3">
-  <svg class="bow" style="left:768px;top:182px;width:160px;height:108px;transform:rotate(20deg)"><use href="#bow"/></svg>
  </div>
- <div class="ribbon" style="top:872px;z-index:6"><span class="tail l" style="left:calc(50% - 260px)"></span><span class="tail r" style="right:calc(50% - 260px)"></span>
-  <div class="box"><svg><use href="#gift"/></svg><div><b>REGALO</b><span>CUENTO INCLUIDO EN EL PACK</span></div></div></div>
  <div class="bar" style="top:956px">
   <p>eBook completo · Diario del Oleaje · 30 días contigo · Su historia<br>Cuando un amigo se va (cuento para niños) · Frecuencia de consuelo</p>
   <small>PSICOLOGÍA + TERNURA PARA ACOMPAÑAR TU DUELO</small>
