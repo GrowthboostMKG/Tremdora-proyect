@@ -1,0 +1,228 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+.sc{--ink:#2f2622;--soft:#6b5a52;--acc:#b0603f;--acc2:#9a4f31;--paper:#f7f1e8;--box:#efe4d4;--line:#e2d3c2;font-family:'EB Garamond',Georgia,serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:18px;margin:0 auto;max-width:1100px;border-radius:6px;overflow:hidden}
+.sc *{box-sizing:border-box}
+.sc img{max-width:100%;height:auto;display:block}
+.sc h1,.sc h2,.sc h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;color:var(--ink);line-height:1.12;margin:0 0 .5em}
+.sc h1{font-size:clamp(38px,6vw,64px)} .sc h1 em,.sc h2 em{color:var(--acc);font-style:italic;font-weight:500}
+.sc h2{font-size:clamp(30px,4.4vw,44px);text-align:center}
+.sc h3{font-size:24px}
+.sc p{margin:0 0 1em}
+.sc .wrap{padding:64px 28px;max-width:960px;margin:0 auto}
+.sc .lead{font-size:20px;color:var(--soft);font-style:italic}
+.sc .kick{display:inline-block;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#fff;background:var(--acc);padding:6px 16px;border-radius:30px;margin-bottom:18px}
+.sc .orn{color:var(--acc);text-align:center;letter-spacing:.3em;font-size:14px;margin:0 0 22px}
+.sc .btn{display:inline-block;background:linear-gradient(180deg,var(--acc),var(--acc2));color:#fff!important;text-decoration:none!important;font-size:19px;font-weight:600;padding:15px 34px;border-radius:40px;box-shadow:0 8px 18px rgba(154,79,49,.28);transition:transform .15s}
+.sc .btn:hover{transform:translateY(-2px)}
+.sc .btn-ghost{background:none;color:var(--acc)!important;box-shadow:none;border:2px solid var(--acc);padding:13px 30px}
+.sc .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:56px 36px 40px}
+.sc .hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.sc .hero small{display:block;margin-top:14px;color:var(--soft);font-size:15px}
+.sc .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fbf7f1}
+.sc .trust div{padding:18px 12px;text-align:center;font-size:15px;color:var(--soft);border-right:1px solid var(--line)}
+.sc .trust div:last-child{border-right:0}
+.sc .trust b{display:block;color:var(--ink);font-size:16px}
+.sc .feel{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:24px}
+.sc .feel div{background:#fff;border-left:3px solid var(--acc);padding:14px 18px;border-radius:4px;font-size:17px}
+.sc .center{text-align:center}
+.sc .ben{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}
+.sc .ben div{background:var(--box);padding:22px;border-radius:8px}
+.sc .ben b{display:block;font-family:'Cormorant Garamond',serif;font-size:23px;color:var(--acc);margin-bottom:4px}
+.sc .alt{background:#fbf7f1}
+.sc .items{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}
+.sc .item{background:#fff;border-radius:10px;padding:16px 16px 20px;border:1px solid var(--line);text-align:center}
+.sc .item img{border-radius:6px;margin-bottom:12px}
+.sc .item .tag{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+.sc .item h3{margin:4px 0 6px}
+.sc .item p{font-size:16px;color:var(--soft);margin:0}
+.sc .item.gift{border:2px solid var(--acc)}
+.sc .freq{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:22px;font-size:17px;color:var(--soft)}
+.sc .inside{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
+.sc .inside img{border-radius:6px;box-shadow:0 6px 18px rgba(60,40,30,.14)}
+.sc .inside figcaption{font-size:14px;color:var(--soft);text-align:center;margin-top:8px}
+.sc .forwho{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 28px;margin-top:22px}
+.sc .forwho div{padding-left:30px;position:relative;font-size:17px}
+.sc .forwho div:before{content:'';position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:50%;background:var(--acc)}
+.sc .forwho div:after{content:'';position:absolute;left:6px;top:9px;width:6px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.sc .prices{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;margin-top:28px;align-items:stretch}
+.sc .price{background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px 26px;display:flex;flex-direction:column}
+.sc .price.best{border:2px solid var(--acc);box-shadow:0 12px 28px rgba(154,79,49,.14);position:relative}
+.sc .price .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--acc);color:#fff;font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding:5px 14px;border-radius:20px;white-space:nowrap}
+.sc .price .amt{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:600;color:var(--acc);line-height:1;margin:6px 0 14px}
+.sc .price ul{list-style:none;padding:0;margin:0 0 22px;flex:1}
+.sc .price li{padding:7px 0 7px 26px;position:relative;font-size:16px;border-bottom:1px dashed var(--line)}
+.sc .price li:before{content:'\2713';position:absolute;left:0;color:var(--acc);font-weight:700}
+.sc .price .btn{text-align:center}
+.sc .guar{background:var(--box);border-radius:12px;padding:26px 30px;display:flex;gap:22px;align-items:center;margin-top:30px}
+.sc .guar .seal{flex:0 0 96px;height:96px;border-radius:50%;border:2px solid var(--acc);display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Cormorant Garamond',serif;font-weight:600;color:var(--acc);font-size:17px;line-height:1.05}
+.sc details{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin-bottom:12px}
+.sc summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none}
+.sc summary::-webkit-details-marker{display:none}
+.sc summary:after{content:'+';float:right;color:var(--acc);font-size:22px;line-height:1}
+.sc details[open] summary:after{content:'\2212'}
+.sc details p{margin:10px 0 0;color:var(--soft);font-size:17px}
+.sc .final{text-align:center;padding:70px 28px;background:linear-gradient(180deg,#f3e6d8,#efdcc8)}
+.sc .final .q{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(26px,4vw,36px);margin-bottom:22px}
+.sc .help{font-size:14px;color:var(--soft);text-align:center;padding:22px 28px 30px;margin:0}
+@media(max-width:820px){.sc .kick{font-size:11px;letter-spacing:.14em;padding:6px 12px}.sc .guar .seal{flex:0 0 96px;height:96px;font-size:16px}.sc .hero{grid-template-columns:1fr;padding:36px 20px 28px;text-align:center}.sc .hero .ctas{justify-content:center}.sc .trust{grid-template-columns:repeat(2,1fr)}.sc .trust div:nth-child(2){border-right:0}.sc .feel,.sc .ben,.sc .forwho,.sc .prices{grid-template-columns:1fr}.sc .items{grid-template-columns:repeat(2,1fr)}.sc .inside{grid-template-columns:repeat(2,1fr)}.sc .wrap{padding:48px 20px}.sc .guar{flex-direction:column;text-align:center}}
+</style>
+
+<div class="sc">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <span class="kick">Guía digital · Descarga inmediata</span>
+      <h1>Su ausencia duele.<br><em>Su amor se queda.</em></h1>
+      <p class="lead">Si has perdido a tu perro o a tu gato, <em>Sigue contigo</em> pone palabras a lo que sientes y te acompaña, paso a paso, a convertir el dolor en recuerdo.</p>
+      <div class="ctas">
+        <a class="btn" href="/cart/55339947032922:1">Quiero el pack completo</a>
+        <a class="btn btn-ghost" href="#sc-incluye">Ver qué incluye</a>
+      </div>
+      <small>Desde la psicología del duelo y la neurociencia del vínculo.</small>
+    </div>
+    <div><img src="https://cdn.shopify.com/s/files/1/0945/1742/8570/files/sc-mockup.jpg?v=1796853898" alt="Libro Sigue contigo de Tremdora" width="1400" height="1400" loading="eager"></div>
+  </section>
+
+  <!-- CONFIANZA -->
+  <div class="trust">
+    <div><b>Descarga inmediata</b>en PDF</div>
+    <div><b>Móvil, tablet</b>y para imprimir</div>
+    <div><b>Garantía</b>de 14 días</div>
+    <div><b>Para perros</b>y gatos</div>
+  </div>
+
+  <!-- LO QUE SIENTES -->
+  <section class="wrap">
+    <h2>Lo que sientes <em>tiene sentido</em></h2>
+    <div class="orn">——— · ———</div>
+    <p class="center lead">El duelo por una mascota es real, y a menudo el más solitario: el mundo no siempre lo reconoce.</p>
+    <div class="feel">
+      <div>Te giras creyendo que la oyes, o te parece verla por el rabillo del ojo.</div>
+      <div>La casa se ha vuelto demasiado grande y demasiado silenciosa.</div>
+      <div>Te preguntas una y otra vez si pudiste hacer algo más.</div>
+      <div>Alguien te ha dicho «era solo un animal», y te ha dolido.</div>
+      <div>No sabes cómo explicárselo a tus hijos.</div>
+      <div>Tu otro perro o gato también la busca por los rincones.</div>
+    </div>
+    <p class="center" style="margin-top:26px">No estás exagerando. Y no tienes que atravesarlo sola ni solo.</p>
+  </section>
+
+  <!-- BENEFICIOS -->
+  <section class="wrap alt" style="max-width:none">
+    <div style="max-width:960px;margin:0 auto">
+      <h2>Lo que encontrarás <em>dentro</em></h2>
+      <div class="orn">——— · ———</div>
+      <div class="ben">
+        <div><b>Por qué duele tanto</b>Lo que ocurre en tu cerebro y en tu cuerpo, explicado con claridad, para que dejes de sentir que te rompes.</div>
+        <div><b>Cómo soltar la culpa</b>Un capítulo entero para quien tuvo que tomar la decisión de la eutanasia.</div>
+        <div><b>Cómo explicárselo a tus hijos</b>Qué decir según su edad, qué evitar y un cuento ilustrado para leer juntos.</div>
+        <div><b>Cómo ayudar a tu otra mascota</b>Las señales de duelo en el perro o el gato que sigue en casa, y cómo acompañarle.</div>
+      </div>
+      <p class="center" style="margin-top:24px">Con <strong>15 ejercicios sencillos</strong> para los días más difíciles: respiración, la carta que nunca le enviaste, el objeto puente, la caja de la memoria y el ritual del primer día.</p>
+    </div>
+  </section>
+
+  <!-- QUÉ INCLUYE -->
+  <section class="wrap" id="sc-incluye">
+    <h2>La colección <em>completa</em></h2>
+    <div class="orn">——— · ———</div>
+    <p class="center lead">Cuatro libros, un cuento de regalo y una Frecuencia para acompañar cada momento del duelo: sentir, actuar y recordar.</p>
+    <div class="items">
+      <div class="item"><img src="https://cdn.shopify.com/s/files/1/0945/1742/8570/files/sc-mockup.jpg?v=1796853898" alt="Libro Sigue contigo" width="1400" height="1400" loading="lazy"><span class="tag">Libro 1 · 57 páginas</span><h3>Sigue contigo</h3><p>La guía principal: 10 capítulos y 15 ejercicios.</p></div>
+      <div class="item"><img src="https://cdn.shopify.com/s/files/1/0945/1742/8570/files/sc-mockup-diario.jpg?v=1796853912" alt="Diario del Oleaje" width="900" height="900" loading="lazy"><span class="tag">Libro 2 · 32 páginas</span><h3>Diario del Oleaje</h3><p>Una frase cada noche durante 8 semanas, para ver cómo cambia tu dolor.</p></div>
+      <div class="item"><img src="https://cdn.shopify.com/s/files/1/0945/1742/8570/files/sc-mockup-30dias.jpg?v=1796853911" alt="30 días contigo" width="900" height="900" loading="lazy"><span class="tag">Libro 3 · 39 páginas</span><h3>30 días contigo</h3><p>Un pequeño gesto cada día, para cuando no sabes por dónde empezar.</p></div>
+      <div class="item"><img src="https://cdn.shopify.com/s/files/1/0945/1742/8570/files/sc-mockup-historia.jpg?v=1796853912" alt="Su historia" width="900" height="900" loading="lazy"><span class="tag">Libro 4 · 22 páginas</span><h3>Su historia</h3><p>El libro de su vida: fotos, manías, travesuras y su huella.</p></div>
+      <div class="item gift"><img src="https://cdn.shopify.com/s/files/1/0945/1742/8570/files/sc-mockup-cuento.jpg?v=1796853912" alt="Cuando un amigo se va, cuento para niños" width="900" height="900" loading="lazy"><span class="tag">Regalo · 22 páginas</span><h3>Cuando un amigo se va</h3><p>Cuento ilustrado y actividades para niños de 3 a 8 años.</p></div>
+      <div class="item"><img src="https://cdn.shopify.com/s/files/1/0945/1742/8570/files/sc-coleccion.jpg?v=1796853898" alt="Colección completa Sigue contigo" width="1400" height="1750" loading="lazy"><span class="tag">Recurso incluido</span><h3>Frecuencia de consuelo</h3><p>Un audio para tus momentos de calma y descanso.</p></div>
+    </div>
+  </section>
+
+  <!-- POR DENTRO -->
+  <section class="wrap alt" style="max-width:none">
+    <div style="max-width:960px;margin:0 auto">
+      <h2>Míralo <em>por dentro</em></h2>
+      <div class="orn">——— · ———</div>
+      <div class="inside">
+        <figure style="margin:0"><img src="https://cdn.shopify.com/s/files/1/0945/1742/8570/files/sc-int-capitulo.jpg?v=1796853912" alt="Página interior: Lo que está pasando dentro de ti" width="642" height="910" loading="lazy"><figcaption>Capítulo I · Sigue contigo</figcaption></figure>
+        <figure style="margin:0"><img src="https://cdn.shopify.com/s/files/1/0945/1742/8570/files/sc-int-ejercicio.jpg?v=1796853911" alt="Página interior: Ejercicio de anclaje corporal" width="642" height="910" loading="lazy"><figcaption>Ejercicio 1 · Anclaje corporal</figcaption></figure>
+        <figure style="margin:0"><img src="https://cdn.shopify.com/s/files/1/0945/1742/8570/files/sc-int-diario.jpg?v=1796853911" alt="Página interior del Diario del Oleaje" width="642" height="910" loading="lazy"><figcaption>Diario del Oleaje</figcaption></figure>
+        <figure style="margin:0"><img src="https://cdn.shopify.com/s/files/1/0945/1742/8570/files/sc-int-cuento.jpg?v=1796853912" alt="Página interior del cuento Cuando un amigo se va" width="642" height="910" loading="lazy"><figcaption>Cuando un amigo se va</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARA QUIÉN -->
+  <section class="wrap">
+    <h2>Es <em>para ti</em> si…</h2>
+    <div class="orn">——— · ———</div>
+    <div class="forwho">
+      <div>Acabas de despedir a tu perro o a tu gato, o lo hiciste hace tiempo y todavía duele.</div>
+      <div>Tuviste que tomar la decisión de la eutanasia y la culpa no te deja.</div>
+      <div>Hay niños en casa y quieres ayudarles a vivir su primer duelo.</div>
+      <div>Tienes otra mascota que también lo está notando.</div>
+      <div>Quieres crear un recuerdo bonito de su vida.</div>
+      <div>Buscas un regalo con sentido para alguien que está pasando por esto.</div>
+    </div>
+  </section>
+
+  <!-- PRECIOS -->
+  <section class="wrap alt" style="max-width:none" id="sc-precios">
+    <div style="max-width:880px;margin:0 auto">
+      <h2>Elige <em>tu formato</em></h2>
+      <div class="orn">——— · ———</div>
+      <div class="prices">
+        <div class="price">
+          <h3>Solo eBook</h3>
+          <div class="amt">14,90 €</div>
+          <ul>
+            <li>Sigue contigo · 57 páginas</li>
+            <li>15 ejercicios para los días difíciles</li>
+            <li>De regalo: el cuento <em>Cuando un amigo se va</em></li>
+            <li>PDF de descarga inmediata</li>
+          </ul>
+          <a class="btn btn-ghost" href="/cart/55339947000154:1">Quiero el eBook</a>
+        </div>
+        <div class="price best">
+          <span class="badge">El más completo</span>
+          <h3>Pack Completo</h3>
+          <div class="amt">29,90 €</div>
+          <ul>
+            <li>Sigue contigo · 57 páginas</li>
+            <li>Diario del Oleaje · 8 semanas</li>
+            <li>30 días contigo · un gesto cada día</li>
+            <li>Su historia · el libro de su vida</li>
+            <li>De regalo: el cuento <em>Cuando un amigo se va</em></li>
+            <li>Frecuencia de consuelo</li>
+          </ul>
+          <a class="btn" href="/cart/55339947032922:1">Quiero el pack completo</a>
+        </div>
+      </div>
+      <div class="guar">
+        <div class="seal">14 días<br>garantía</div>
+        <div><h3 style="margin-bottom:4px">Garantía de 14 días</h3><p style="margin:0">Si sientes que no es lo que necesitas, escríbenos en los 14 días siguientes a la compra y te devolvemos el dinero, sin preguntas.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="wrap">
+    <h2>Preguntas <em>frecuentes</em></h2>
+    <div class="orn">——— · ———</div>
+    <details><summary>¿Cómo lo recibo?</summary><p>Al completar la compra recibes un email con el enlace de descarga. Son archivos PDF que puedes leer en el móvil, la tablet o el ordenador, e imprimir si lo prefieres.</p></details>
+    <details><summary>¿Sirve si he perdido a mi gato?</summary><p>Sí. Está escrito para quien ha perdido a un perro, a un gato o a cualquier compañero animal, y trata también el duelo de la otra mascota que sigue en casa.</p></details>
+    <details><summary>¿Para qué edades es el cuento?</summary><p>Para niños de 3 a 8 años. Incluye actividades para hacer juntos y una breve guía para las personas adultas. El libro principal tiene además un capítulo sobre cómo acompañar a niños y adolescentes.</p></details>
+    <details><summary>Tuve que tomar la decisión de la eutanasia. ¿Me ayudará?</summary><p>Hay un capítulo entero dedicado a esa decisión y a la culpa que suele venir después, con un ejercicio específico.</p></details>
+    <details><summary>¿Puedo regalarlo?</summary><p>Sí. Puedes comprarlo y reenviar el enlace de descarga a quien quieras acompañar.</p></details>
+    <details><summary>¿Sustituye a un psicólogo?</summary><p>No. Es una guía de acompañamiento. Si el dolor es muy intenso o se prolonga en el tiempo, te recomendamos buscar ayuda profesional; en el libro encontrarás orientación para hacerlo.</p></details>
+  </section>
+
+  <!-- CIERRE -->
+  <section class="final">
+    <p class="q">«No la has perdido. La llevas contigo.»</p>
+    <a class="btn" href="/cart/55339947032922:1">Quiero el pack completo · 29,90 €</a>
+    <p style="margin:16px 0 0;color:var(--soft);font-size:15px">Descarga inmediata · Garantía de 14 días</p>
+  </section>
+
+  <p class="help">Si en algún momento sientes que el dolor te supera o te vienen pensamientos de hacerte daño, pide ayuda: en España, 024 (gratuito, 24 horas) o 112. En otros países, los servicios de emergencia locales.</p>
+</div>
