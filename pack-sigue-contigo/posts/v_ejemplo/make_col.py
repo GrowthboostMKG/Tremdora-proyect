@@ -1,0 +1,18 @@
+from warp import *
+orig=Image.open('col.jpg').convert('RGB'); base=orig.copy()
+put(base,P+'sigue_l1.png',[(60,240),(328,220),(58,667),(310,630)])
+put(base,P+'diario.png',[(352,202),(645,197),(352,640),(645,632)])
+put(base,P+'30dias.png',[(682,204),(907,222),(682,642),(907,660)])
+put(base,P+'historia.png',[(950,212),(1182,240),(950,650),(1167,675)])
+# objetos delanteros originales
+m=Image.new('L',base.size,0);ImageDraw.Draw(m).polygon([(306,574),(352,576),(669,568),(672,1005),(306,1005)],255)
+restore(base,orig,mask=m)
+restore(base,orig,mask=colormask(orig,(486,556,684,650),gold))
+restore(base,orig,(651,618,892,968))
+put(base,P+'cuento.png',[(350,580),(667,573),(352,960),(667,955)])
+restore(base,orig,mask=colormask(orig,(486,556,684,650),gold))
+restore(base,orig,(651,618,892,968))
+restore(base,orig,(435,918,762,1005))
+restore(base,orig,mask=colormask(orig,(358,922,442,1005),gold))
+restore(base,orig,mask=colormask(orig,(760,922,862,1005),gold))
+base.save('col_new.png')
