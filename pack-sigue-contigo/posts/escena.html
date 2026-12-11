@@ -1,0 +1,54 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0}
+.bg{width:1080px;height:1350px;position:relative;overflow:hidden;
+ background:linear-gradient(180deg,#f8efe4 0%,#f3e6d6 52%,#ead8c3 62%,#e6d2bb 100%)}
+.beam{position:absolute;width:260px;height:1900px;top:-300px;background:linear-gradient(90deg,rgba(255,252,244,0),rgba(255,252,244,.55),rgba(255,252,244,0));transform:rotate(28deg);filter:blur(18px)}
+.sun{position:absolute;left:-200px;top:-260px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(255,240,205,.9),rgba(255,240,205,0) 65%)}
+.floor{position:absolute;left:0;right:0;top:800px;height:2px;background:linear-gradient(90deg,rgba(150,110,80,0),rgba(150,110,80,.12),rgba(150,110,80,0));filter:blur(2px)}
+.bokeh{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,246,222,.75),rgba(255,246,222,0) 70%)}
+.leaf{position:absolute}
+</style></head><body>
+<div class="bg" id="bg">
+ <div class="sun"></div>
+ <div class="beam" style="left:120px"></div>
+ <div class="beam" style="left:420px;width:180px;opacity:.7"></div>
+ <div class="beam" style="left:700px;width:120px;opacity:.5"></div>
+ <div class="floor"></div>
+ <div class="bokeh" style="left:840px;top:90px;width:180px;height:180px"></div>
+ <div class="bokeh" style="left:930px;top:300px;width:110px;height:110px"></div>
+ <div class="bokeh" style="left:40px;top:520px;width:140px;height:140px"></div>
+ <div class="bokeh" style="left:760px;top:600px;width:90px;height:90px;opacity:.7"></div>
+
+
+
+
+
+
+ <svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9db285"/><stop offset="1" stop-color="#5f7a4f"/></linearGradient>
+  <linearGradient id="lf2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b5c49c"/><stop offset="1" stop-color="#7d955f"/></linearGradient>
+  <g id="branch">
+   <path d="M20 500 C90 380,140 250,250 40" stroke="#6f7f55" stroke-width="5" fill="none"/>
+   <g fill="url(#lf)">
+    <ellipse cx="70" cy="420" rx="16" ry="48" transform="rotate(-60 70 420)"/>
+    <ellipse cx="95" cy="380" rx="15" ry="46" transform="rotate(40 95 380)"/>
+    <ellipse cx="112" cy="330" rx="16" ry="50" transform="rotate(-55 112 330)"/>
+    <ellipse cx="140" cy="290" rx="15" ry="46" transform="rotate(45 140 290)"/>
+    <ellipse cx="160" cy="235" rx="15" ry="48" transform="rotate(-50 160 235)"/>
+    <ellipse cx="192" cy="195" rx="14" ry="44" transform="rotate(48 192 195)"/>
+    <ellipse cx="205" cy="140" rx="14" ry="44" transform="rotate(-45 205 140)"/>
+    <ellipse cx="236" cy="105" rx="13" ry="40" transform="rotate(50 236 105)"/>
+   </g>
+   <g fill="url(#lf2)" opacity=".9">
+    <ellipse cx="48" cy="455" rx="13" ry="40" transform="rotate(35 48 455)"/>
+    <ellipse cx="128" cy="360" rx="12" ry="38" transform="rotate(-20 128 360)"/>
+    <ellipse cx="175" cy="265" rx="12" ry="38" transform="rotate(15 175 265)"/>
+    <ellipse cx="225" cy="160" rx="12" ry="36" transform="rotate(-15 225 160)"/>
+    <ellipse cx="250" cy="55" rx="11" ry="32" transform="rotate(20 250 55)"/>
+   </g>
+  </g>
+ </defs></svg>
+</div>
+</body></html>

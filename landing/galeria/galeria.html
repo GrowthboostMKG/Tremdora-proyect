@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Galería Sigue contigo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2f2622;--soft:#5e4f47;--acc:#b0603f;--acc2:#9a4f31;--paper:#f7f1e8;--box:#efe4d4;--line:#e2d3c2}
+body{margin:0;background:#ddd}
+.g{width:1600px;height:1600px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#fbf6ee 0%,#f4eadc 60%,#ecdcc6 100%);font-family:'EB Garamond',serif;color:var(--ink);margin-bottom:20px;box-sizing:border-box}
+.g *{box-sizing:border-box}
+.frame{position:absolute;inset:34px;border:2px solid rgba(176,96,63,.45);border-radius:6px;pointer-events:none}
+.kick{font-size:34px;letter-spacing:.26em;text-transform:uppercase;color:var(--acc);font-weight:600}
+h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:104px;line-height:1;margin:16px 0 0;letter-spacing:-1px}
+h1 em{color:var(--acc);font-style:italic;font-weight:500}
+.lead{font-style:italic;font-size:40px;color:var(--soft);margin-top:18px;line-height:1.25}
+.center{text-align:center}
+.pill{display:inline-block;background:var(--acc);color:#fff;font-size:30px;letter-spacing:.14em;text-transform:uppercase;padding:14px 36px;border-radius:60px;font-weight:600}
+.orn{color:var(--acc);letter-spacing:.3em;font-size:28px;margin:14px 0}
+/* incluye */
+.grid6{position:absolute;left:90px;right:90px;top:330px;display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px 16px 22px;text-align:center}
+.card.gift{border-color:var(--acc);border-width:3px}
+.card .im{height:360px;border-radius:12px;background-size:cover;background-position:center 45%}
+.card .t{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:44px;margin-top:14px;line-height:1}
+.card .s{font-size:28px;color:var(--soft);margin-top:6px}
+.card .tg{font-size:22px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);font-weight:600;margin-top:8px}
+.freq{height:360px;border-radius:12px;background:linear-gradient(160deg,#f3e3d2,#e9d2bb);display:flex;align-items:center;justify-content:center}
+.bottom{position:absolute;left:0;right:0;bottom:84px;text-align:center}
+/* dentro */
+.split{position:absolute;inset:0;display:grid;grid-template-columns:690px 1fr}
+.split .ph{background-size:cover;background-position:center}
+.split .tx{padding:140px 80px 90px 80px}
+.it{display:flex;gap:30px;align-items:center;margin-top:78px}
+.ic{flex:0 0 132px;height:132px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.it b{display:block;font-family:'Cormorant Garamond',serif;font-size:50px;line-height:1.05;font-weight:700}
+.it span{font-size:31px;color:var(--soft);line-height:1.25;display:block;margin-top:6px}
+/* pasos */
+.steps{position:absolute;left:90px;right:90px;top:360px;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.step{text-align:center}
+.step .im{height:700px;border-radius:20px;background-size:cover;background-position:center;box-shadow:0 18px 40px rgba(80,50,30,.18)}
+.step .n{font-family:'Cormorant Garamond',serif;font-size:76px;font-style:italic;color:var(--acc);font-weight:600;margin-top:24px;line-height:1}
+.step .b{font-family:'Cormorant Garamond',serif;font-size:46px;font-weight:700;margin-top:6px}
+.step .s{font-size:30px;color:var(--soft);margin-top:6px;line-height:1.25}
+/* familia */
+.fam{position:absolute;left:90px;right:90px;top:330px;display:grid;grid-template-columns:640px 1fr;gap:60px;align-items:center}
+.fam .bk{height:760px;background-size:cover;background-position:center;border-radius:20px}
+.li{display:flex;gap:24px;align-items:flex-start;margin-bottom:34px;font-size:37px;line-height:1.25}
+.li i{flex:0 0 54px;height:54px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center;margin-top:2px}
+.band{position:absolute;left:90px;right:90px;bottom:90px;background:#fff;border:2px solid var(--line);border-radius:20px;display:flex;gap:34px;align-items:center;padding:26px 34px}
+.band .rd{flex:0 0 190px;height:190px;border-radius:50%;background-size:cover;background-position:center 60%}
+.band b{display:block;font-family:'Cormorant Garamond',serif;font-size:50px;font-weight:700}
+.band span{font-size:33px;color:var(--soft);line-height:1.25}
+/* interior */
+.pages{position:absolute;left:0;right:0;top:360px;height:900px}
+.pg{position:absolute;width:520px;height:737px;background-size:cover;border-radius:8px;box-shadow:0 24px 50px rgba(60,40,25,.28);border:1px solid #e6d8c8}
+.cap{position:absolute;font-size:28px;color:var(--soft);font-style:italic;text-align:center;width:520px}
+</style></head><body>
+
+<!-- 1 · QUÉ INCLUYE -->
+<div class="g" id="g-incluye"><div class="frame"></div>
+  <div class="center" style="padding-top:96px">
+    <div class="kick">Qué incluye el pack</div>
+    <h1>La colección <em>completa</em></h1>
+  </div>
+  <div class="grid6">
+    <div class="card"><div class="im" style="background-image:url('../../ebook/portada/Mockup_Sigue_contigo.png')"></div><div class="tg">Libro 1 · 57 págs.</div><div class="t">Sigue contigo</div><div class="s">La guía principal</div></div>
+    <div class="card"><div class="im" style="background-image:url('../../pack-sigue-contigo/mockups/Mockup_diario.png')"></div><div class="tg">Libro 2 · 32 págs.</div><div class="t">Diario del Oleaje</div><div class="s">8 semanas de registro</div></div>
+    <div class="card"><div class="im" style="background-image:url('../../pack-sigue-contigo/mockups/Mockup_30dias.png')"></div><div class="tg">Libro 3 · 39 págs.</div><div class="t">30 días contigo</div><div class="s">Un gesto cada día</div></div>
+    <div class="card"><div class="im" style="background-image:url('../../pack-sigue-contigo/mockups/Mockup_historia.png')"></div><div class="tg">Libro 4 · 22 págs.</div><div class="t">Su historia</div><div class="s">El libro de su vida</div></div>
+    <div class="card gift"><div class="im" style="background-image:url('../../pack-sigue-contigo/mockups/Mockup_cuento.png')"></div><div class="tg">🎁 Regalo</div><div class="t">Cuando un amigo se va</div><div class="s">Cuento para niños</div></div>
+    <div class="card"><div class="freq"><svg width="210" height="210" viewBox="0 0 64 64" fill="none" stroke="#b0603f" stroke-width="3.2" stroke-linecap="round"><path d="M12 38v-6a20 20 0 0 1 40 0v6"/><rect x="8" y="36" width="10" height="16" rx="4" fill="#f7f1e8"/><rect x="46" y="36" width="10" height="16" rx="4" fill="#f7f1e8"/><path d="M32 50c-6-4-9-7-9-10.5a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1C41 43 38 46 32 50z" fill="#b0603f" stroke="none"/></svg></div><div class="tg">Recurso incluido</div><div class="t">Frecuencia de consuelo</div><div class="s">Audio para tu calma</div></div>
+  </div>
+  <div class="bottom"><span class="pill">Descarga inmediata · PDF · Garantía 14 días</span></div>
+</div>
+
+<!-- 2 · LO QUE ENCONTRARÁS DENTRO -->
+<div class="g" id="g-dentro">
+  <div class="split">
+    <div class="ph" style="background-image:url('../../ebook/portada/foto.png')"></div>
+    <div class="tx">
+      <div class="kick">Lo que encontrarás dentro</div>
+      <h1 style="font-size:92px">Un acompañamiento <em>real</em></h1>
+      <div class="it"><div class="ic" style="background:#f0e3d3"><svg width="70" height="70" viewBox="-16 -18 32 30"><path d="M-9,6 C-9,-1 -4,-4 0,-4 C4,-4 9,-1 9,6 C9,10 5,11 0,9 C-5,11 -9,10 -9,6 Z" fill="#3a2b24"/><ellipse cx="-11" cy="-6" rx="3" ry="4" fill="#3a2b24" transform="rotate(-20 -11 -6)"/><ellipse cx="-4" cy="-12" rx="3" ry="4.3" fill="#3a2b24"/><ellipse cx="4" cy="-12" rx="3" ry="4.3" fill="#3a2b24"/><ellipse cx="11" cy="-6" rx="3" ry="4" fill="#3a2b24" transform="rotate(20 11 -6)"/></svg></div><div><b>Por qué duele tanto</b><span>Lo que ocurre en tu cerebro y en tu cuerpo, explicado con claridad.</span></div></div>
+      <div class="it"><div class="ic" style="background:#f6d9d5"><svg width="70" height="70" viewBox="0 0 24 24"><path d="M12 21C6 16.5 2.5 13 2.5 8.8A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9.5 2.8C21.5 13 18 16.5 12 21z" fill="#c0392b"/></svg></div><div><b>Cómo soltar la culpa</b><span>Un capítulo para quien tuvo que tomar la decisión.</span></div></div>
+      <div class="it"><div class="ic" style="background:#dbe5d6"><svg width="66" height="66" viewBox="0 0 24 24"><path d="M20 4C10 4 4 9 4 16c0 1.5.4 2.8 1 4 1-4 4-8 9-10-4 3-6.5 6-7.5 10C17 20 20 13 20 4z" fill="#3f7a4a"/></svg></div><div><b>15 ejercicios sencillos</b><span>Para los días más difíciles, a tu ritmo.</span></div></div>
+      <div class="it"><div class="ic" style="background:#f3d9c4"><svg width="66" height="66" viewBox="0 0 24 24" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></div><div><b>Para toda la familia</b><span>Niños y la otra mascota de casa, también.</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 3 · SENTIR · ACTUAR · RECORDAR -->
+<div class="g" id="g-pasos"><div class="frame"></div>
+  <div class="center" style="padding-top:96px">
+    <div class="kick">Un libro para cada momento</div>
+    <h1>Sentir, actuar <em>y recordar</em></h1>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="im" style="background-image:url('../../pack-sigue-contigo/img/foto_diario.png')"></div><div class="n">Sentir</div><div class="b">Diario del Oleaje</div><div class="s">Una frase cada noche durante 8 semanas</div></div>
+    <div class="step"><div class="im" style="background-image:url('../../pack-sigue-contigo/img/foto_30dias.png')"></div><div class="n">Actuar</div><div class="b">30 días contigo</div><div class="s">Un pequeño gesto cada día</div></div>
+    <div class="step"><div class="im" style="background-image:url('../../pack-sigue-contigo/img/foto_historia.png')"></div><div class="n">Recordar</div><div class="b">Su historia</div><div class="s">El libro de su vida, con fotos y su huella</div></div>
+  </div>
+</div>
+
+<!-- 4 · PARA TODA LA FAMILIA -->
+<div class="g" id="g-familia"><div class="frame"></div>
+  <div class="center" style="padding-top:96px">
+    <div class="kick">Niños y otras mascotas</div>
+    <h1>Para toda <em>la familia</em></h1>
+  </div>
+  <div class="fam">
+    <div class="bk" style="background-image:url('../../pack-sigue-contigo/mockups/Mockup_cuento.png');background-size:135%"></div>
+    <div>
+      <div class="kick" style="font-size:30px;margin-bottom:26px">🎁 Cuento de regalo</div>
+      <div class="li"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Qué decirles según su edad, con palabras sencillas y verdaderas</span></div>
+      <div class="li"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Un cuento para leer juntos, para niños de 3 a 8 años</span></div>
+      <div class="li"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Actividades: dibujarle, escribirle una carta y su caja de recuerdos</span></div>
+    </div>
+  </div>
+  <div class="band"><div class="rd" style="background-image:url('../../ebook/portada/foto_perro_gato_2k.png')"></div><div><b>Y para tu otra mascota</b><span>Las señales de duelo en el perro o el gato que sigue en casa, y cómo acompañarle.</span></div></div>
+</div>
+
+<!-- 5 · MÍRALO POR DENTRO -->
+<div class="g" id="g-interior"><div class="frame"></div>
+  <div class="center" style="padding-top:96px">
+    <div class="kick">Páginas reales del pack</div>
+    <h1>Míralo <em>por dentro</em></h1>
+  </div>
+  <div class="pages">
+    <div class="pg" style="left:110px;top:60px;transform:rotate(-6deg);background-image:url('../img/sc-int-capitulo.jpg')"></div>
+    <div class="pg" style="left:540px;top:10px;transform:rotate(1deg);z-index:2;background-image:url('../img/sc-int-ejercicio.jpg')"></div>
+    <div class="pg" style="left:970px;top:60px;transform:rotate(6deg);background-image:url('../img/sc-int-30dias.jpg')"></div>
+  </div>
+  <div class="bottom" style="bottom:90px"><span class="pill">Diseñado para leer en el móvil o imprimir</span></div>
+</div>
+
+</body></html>

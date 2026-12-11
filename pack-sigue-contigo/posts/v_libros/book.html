@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:transparent}
+#stage{width:1400px;height:1600px;position:relative}
+.scene{position:absolute;left:300px;top:140px;width:800px;height:1280px;perspective:7000px;perspective-origin:30% 45%}
+.book{position:absolute;inset:0;transform-style:preserve-3d}
+.face{position:absolute;backface-visibility:hidden}
+.front{width:800px;height:1280px;background-size:cover;border-radius:0 6px 6px 0}
+.front::after{content:'';position:absolute;inset:0;border-radius:0 6px 6px 0;
+ background:linear-gradient(100deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 25%,rgba(0,0,0,0) 75%,rgba(0,0,0,.06) 100%)}
+.hinge{position:absolute;left:0;top:0;width:22px;height:1280px;
+ background:linear-gradient(90deg,rgba(60,40,25,.22),rgba(255,255,255,.18) 45%,rgba(60,40,25,.10))}
+.spine{height:1280px;top:0;transform-origin:right center;box-sizing:border-box;
+ background:linear-gradient(90deg,#d9cbb7 0%,#efe5d6 22%,#f8f1e6 50%,#ece1d1 80%,#dccdb9 100%);
+ display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:70px 0 60px;
+ box-shadow: inset 0 0 0 1px rgba(120,90,60,.12)}
+.spine .t{writing-mode:vertical-rl;font-family:'Cormorant Garamond',serif;font-weight:600;color:#3a2c25;white-space:nowrap;letter-spacing:1px}
+.spine .t em{color:#a9583a;font-style:italic;font-weight:500}
+.spine .b{writing-mode:vertical-rl;font-family:'Montserrat',sans-serif;font-weight:600;color:#a9583a;letter-spacing:.42em;white-space:nowrap}
+.spine .line{width:40%;height:1.5px;background:#b98a6a;opacity:.7}
+.pages{height:1268px;top:6px;left:800px;transform-origin:left center;
+ background:repeating-linear-gradient(90deg,#fbf8f2 0 3px,#e9e0d2 3px 4px)}
+</style></head><body>
+<div id="stage"><div class="scene"><div class="book" id="bk">
+ <div class="face pages" id="pg"></div>
+ <div class="face spine" id="sp"><div class="b" id="b1">TREMDORA</div><div class="t" id="tt">Sigue <em>contigo</em></div><svg id="paw" viewBox="-16 -18 32 30" fill="#a9583a"><path d="M-9,6 C-9,-1 -4,-4 0,-4 C4,-4 9,-1 9,6 C9,10 5,11 0,9 C-5,11 -9,10 -9,6 Z"/><ellipse cx="-11" cy="-6" rx="3" ry="4" transform="rotate(-20 -11 -6)"/><ellipse cx="-4" cy="-12" rx="3" ry="4.3"/><ellipse cx="4" cy="-12" rx="3" ry="4.3"/><ellipse cx="11" cy="-6" rx="3" ry="4" transform="rotate(20 11 -6)"/></svg></div>
+ <div class="face front" id="fr"><div class="hinge"></div></div>
+</div></div></div>
+<script>
+const q=new URLSearchParams(location.search);
+const T=+q.get('t')||140, R=+q.get('ry')||22, cov=q.get('c');
+const fr=document.getElementById('fr'), sp=document.getElementById('sp'), pg=document.getElementById('pg');
+fr.style.backgroundImage=`url('${cov}')`;
+fr.style.transform=`translateZ(${T/2}px)`;
+sp.style.width=T+'px'; sp.style.left=(-T)+'px'; sp.style.transform=`translateZ(${T/2}px) rotateY(-90deg)`;
+pg.style.width=T+'px'; pg.style.transform=`translateZ(${T/2}px) rotateY(90deg)`;
+document.getElementById('bk').style.transform=`rotateY(${R}deg)`;
+const fs=T*0.42; document.getElementById('tt').style.fontSize=(+q.get('fs')||fs)+'px';
+document.getElementById('b1').style.fontSize=Math.max(T*0.16,18)+'px';
+document.getElementById('paw').setAttribute('width',T*0.36);
+if(q.get('notitle')) document.getElementById('tt').style.display='none';
+</script></body></html>
