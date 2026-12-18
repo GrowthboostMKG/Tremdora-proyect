@@ -116,6 +116,7 @@ SEG = [
  (163, "c191139a", "vid", 0,   "gentle", None),               # silueta de lado al atardecer
  (166, "f1fa9cae", "fitv", 0,  "in",     None),               # golden viene solo
  (170, "a317dc3d", "vid", 0,   "gentle", "1206:1290:0:160"),  # caricia con border collie (sin botones ni marca)
+ (172, "c6ce0408", "fitimg", 0, "in",    None),               # manos con la correa en el collar
  (179, "bade5cc3", "vid", 0,   "in",     None),               # premio
  (182, "ae6e4c27", "vid", 0,   "gentle", None),               # caricia
  (186, "a33c451a", "vid", 0,   "in",     None),               # correa
