@@ -22,6 +22,9 @@ def run(c):
 # ---------------- voz: recortar pausas ----------------
 DUR0 = float(run(f"ffprobe -v error -show_entries format=duration -of csv=p=0 '{SRC}'").stdout)
 SIL = [tuple(map(float, l.split())) for l in open(f"{W}/silencios.txt") if len(l.split()) == 2]
+# Vicky quitó la escena "Cuando llegue," para acortar: se corta también esa frase del audio
+CUT = (85.5386, 87.7766); DROP = {170, 171}
+SIL = sorted([(a, b) for a, b in SIL if b <= CUT[0] or a >= CUT[1]] + [CUT])
 cuts = []
 for a, b in SIL:
     if a < 0.05: continue
@@ -115,7 +118,6 @@ SEG = [
  (141, "frente",   "gfx", 0,   None,     None),               # G6
  (163, "c191139a", "vid", 0,   "gentle", None),               # silueta de lado al atardecer
  (166, "f1fa9cae", "fitv", 0,  "in",     None),               # golden viene solo
- (170, "a317dc3d", "vid", 0,   "gentle", "1206:1290:0:160"),  # caricia con border collie (sin botones ni marca)
  (172, "c6ce0408", "fitimg", 0, "in",    None),               # manos con la correa en el collar
  (179, "bade5cc3", "vid", 0,   "in",     None),               # premio
  (182, "ae6e4c27", "vid", 0,   "gentle", None),               # caricia
@@ -195,9 +197,10 @@ Style: Top,Inter Black,76,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,1
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     ev = []
-    for ci, idx in enumerate(CH):
+    CHK = [c for c in CH if not set(c) & DROP]
+    for ci, idx in enumerate(CHK):
         t0 = WT[idx[0]][0]
-        t1 = WT[CH[ci + 1][0]][0] if ci + 1 < len(CH) else VDUR + 0.6
+        t1 = WT[CHK[ci + 1][0]][0] if ci + 1 < len(CHK) else VDUR + 0.6
         t1 = min(t1, WT[idx[-1]][1] + 0.45)
         ongfx = any(a - 0.05 <= t0 < b for a, b in GFX_SPANS)
         hi, lo = (GLD, DRK) if ongfx else (YEL, WHT)
@@ -213,11 +216,24 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     open(f"{TMP}/subs.ass", "w").write(hdr + "\n".join(ev) + "\n")
     print("ASS", len(ev))
 
-# ---------------- final: solo voz ----------------
+# ---------------- final: solo voz + cierre con el logo ----------------
+LOGO = f"{U}/72541704-image.jpg"     # logo Tremdora (se recorta la franja negra de la derecha)
+LOGO_D, XF = 3.0, 0.5
 if "--final" in sys.argv or ALL:
     OUT = f"{W}/reel_perro_se_escapa.mp4"
-    fc = (f"[1:a]aresample=44100,aformat=channel_layouts=stereo,loudnorm=I=-15:TP=-1.5:LRA=11,apad,atrim=0:{END:.2f}[a];"
-          f"[0:v]ass={TMP}/subs.ass,fade=t=out:st={END-0.6:.2f}:d=0.6[v]")
-    r = run(f"ffmpeg -v error -y -i {TMP}/seg/v.mp4 -i {VOZ} -filter_complex \"{fc}\" -map \"[v]\" -map \"[a]\" -t {END:.2f} "
+    TOT = END + LOGO_D - XF
+    n = int(round(LOGO_D * FPS))
+    logo = (f"color=c=0xF0E7DF:s=1080x1920:r={FPS}:d={LOGO_D}[bg];"
+            f"[2:v]crop=1160:1319:0:0,scale=1080:-2,format=rgba,"
+            f"geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='255*min(1,min(Y,H-Y)/140)'[fg];"
+            f"[bg][fg]overlay=0:(H-h)/2-60:shortest=1,"
+            f"zoompan=z='1.0+0.04*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s=1080x1920:fps={FPS},setsar=1,format=yuv420p[lg]")
+    fc = (f"[1:a]aresample=44100,aformat=channel_layouts=stereo,loudnorm=I=-15:TP=-1.5:LRA=11,apad,atrim=0:{TOT:.2f}[a];"
+          f"[0:v]ass={TMP}/subs.ass,fps={FPS},format=yuv420p,setsar=1[v0];{logo};"
+          f"[v0][lg]xfade=transition=fade:duration={XF}:offset={END - XF:.2f}[v]")
+    CMD = (f"ffmpeg -v error -y -i {TMP}/seg/v.mp4 -i {VOZ} -loop 1 -framerate {FPS} -t {LOGO_D} -i '{LOGO}' "
+            f"-filter_complex \"{fc}\" -map \"[v]\" -map \"[a]\" -t {TOT:.2f} "
             f"-c:v libx264 -preset medium -crf 19 -pix_fmt yuv420p -r {FPS} -c:a aac -b:a 192k -movflags +faststart {OUT}")
-    print("final", r.returncode, OUT)
+    if "--debug" in sys.argv: print(CMD)
+    r = run(CMD)
+    print("final", r.returncode, OUT, f"{TOT:.2f}s")
