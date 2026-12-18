@@ -121,7 +121,7 @@ SEG = [
  (186, "a33c451a", "vid", 0,   "in",     None),               # correa
  (189, "ae34d2ba", "vid", 0,   "gentle", None),               # abrazo: felicítale
  (200, "3ecb1ac4", "vid", 0,   "in",     None),               # golden jadeando
- (202, "4459f725", "vid", 0,   "slowin", None),               # chica sentada con su perro
+ (202, "c10474a1", "vid", 0,   "slowin", None),               # perro tumbado a los pies, atardecer
  (207, "090f49c9", "vid", 0,   "slowin", None),               # te mirará...
  (216, "a545628a", "vid", 0,   "gentle", None),               # cachorro con correa suelta
  (224, "50196c01", "vid", 0,   "slowin", None),               # boyero sonriendo: CTA
