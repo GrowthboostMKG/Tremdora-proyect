@@ -1,0 +1,135 @@
+<!doctype html><meta charset=utf8><style>body{margin:0;background:#FBF4E8}svg{display:block}text{font-family:'Inter Display','Inter';}</style>
+<svg id=s xmlns="http://www.w3.org/2000/svg" width=1080 height=1920 viewBox="0 0 1080 1920"></svg>
+<script>
+// Estilo "La correa que dibuja": crema clásico de Tremdora + correa terracota, papel recortado y salvia
+const INK='#3A2A1F',GOLD='#D49A2A',TER='#BF5F3C',SAGE='#8FA382',DSAGE='#5F7758',PEACH='#F1C3A2',CARD='#FFFCF6',GREY='#9C8B78',FUR='#DDA45C',FUR2='#BF8442';
+const cl=x=>Math.max(0,Math.min(1,x)),E=(t,a,d=.5)=>1-(1-cl((t-a)/d))**3,IO=(t,a,d)=>{const x=cl((t-a)/d);return x*x*(3-2*x)};
+const POP=(t,a,d=.55)=>{const x=cl((t-a)/d);if(!x)return 0;const c=1.5;return 1+(c+1)*(x-1)**3+c*(x-1)**2};
+const L=(a,b,k)=>a+(b-a)*k;
+const T=(x,y,s,sz,o={})=>`<text x="${x}" y="${y}" font-size="${sz}" font-weight="${o.w||800}" fill="${o.c||INK}" text-anchor="${o.a||'middle'}" opacity="${o.o??1}" letter-spacing="${o.ls??-1}">${s}</text>`;
+const G=(x,y,s,c,o=1,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" opacity="${o}">${c}</g>`;
+const leash=(d,k=1,w=18,c=TER)=>k<=0?'':`<path d="${d}" pathLength="1000" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${1000*k} 2000" filter="url(#sh1)"/>`+
+ (k>=.999?`<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="${w*.14}" stroke-dasharray="10 9"/>`:'');
+const ln=(x1,y1,x2,y2,w,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const card=(x,y,w,h,r=44,f=CARD)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" filter="url(#sh)"/>`;
+const paw=(c,r=1)=>`<g fill="${c}" transform="scale(${r})"><ellipse cx="0" cy="8" rx="20" ry="16"/><circle cx="-23" cy="-12" r="8.5"/><circle cx="-8" cy="-23" r="9"/><circle cx="8" cy="-23" r="9"/><circle cx="23" cy="-12" r="8.5"/></g>`;
+const shoe=(c)=>`<path d="M-46 14 V-26 Q-46 -36 -34 -34 L-8 -30 Q4 -6 34 -4 Q50 -2 50 14 Z" fill="${c}"/><rect x="-50" y="12" width="104" height="13" rx="6" fill="#fff"/><path d="M-8 -22 l12 -7 M2 -10 l11 -8" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`;
+function dog(o={}){const w=o.wag||0,s=o.step||0,l=o.lean||0;
+ return `<g transform="rotate(${l} -80 0)">
+ <g transform="rotate(${w} -100 -135)"><path d="M-98 -135 Q-150 -150 -150 -212" stroke="${FUR}" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M-150 -212 l0 -6" stroke="#F3D3A0" stroke-width="22" stroke-linecap="round"/></g>
+ ${ln(-62,-90,-62-s,-13,30,FUR2)}${ln(48,-90,48+s,-13,28,FUR2)}
+ <path d="M-122 -118 C-126 -172 -78 -176 -30 -170 C20 -166 40 -180 66 -206 L118 -176 C122 -130 112 -92 78 -80 C50 -70 10 -78 -20 -74 C-60 -68 -118 -66 -122 -118Z" fill="${FUR}"/>
+ <path d="M112 -168 C124 -130 108 -90 78 -80 C64 -76 60 -84 74 -96 C96 -116 98 -140 100 -160Z" fill="#F3D3A0"/>
+ ${ln(-88,-88,-88+s,-13,33,FUR)}${ln(74,-92,74-s,-13,30,FUR)}
+ ${ln(-88+s,-12,-78+s,-12,24,'#F3D3A0')}${ln(74-s,-12,84-s,-12,22,'#F3D3A0')}
+ <g transform="rotate(${o.head||0} 96 -200)">
+ <path d="M66 -222 C66 -268 104 -286 136 -274 C160 -266 166 -246 172 -238 L206 -230 C220 -226 218 -198 202 -194 L150 -186 C120 -178 66 -180 66 -222Z" fill="${FUR}"/>
+ <path d="M164 -212 Q190 -200 204 -208 L200 -194 L156 -187Z" fill="#F3D3A0"/>
+ <ellipse cx="207" cy="-224" rx="12" ry="10" fill="${INK}"/><circle cx="148" cy="-240" r="7" fill="${INK}"/><circle cx="150.500" cy="-242.500" r="2.200" fill="#fff"/>
+ <path d="M200 -204 Q180 -194 164 -204" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <path d="M92 -268 C58 -264 52 -214 68 -190 C82 -174 102 -196 108 -226 C112 -248 110 -266 92 -268Z" fill="${FUR2}"/></g>
+ ${o.nocollar?'':`<path d="M62 -186 Q88 -160 120 -160" stroke="${TER}" stroke-width="15" fill="none" stroke-linecap="round"/><circle cx="116" cy="-146" r="9" fill="${GOLD}"/>`}</g>`}
+function person(o){const s=o.step||0,h=o.hand||[110,-250];
+ return `${ln(0,-215,-s,-26,46,'#5C6B4C')}<g transform="translate(${-s+12} -24)scale(.72)">${shoe('#D9B9A0')}</g>
+ ${ln(4,-215,s,-26-(o.lift||0),48,'#74835F')}<g transform="translate(${s+12} ${-24-(o.lift||0)})scale(.76)">${shoe('#C98A6A')}</g>
+ <path d="M-54 -220 C-62 -300 -58 -386 -6 -392 C48 -392 60 -340 58 -220 Q0 -196 -54 -220Z" fill="#E7A98A"/>
+ ${ln(6,-350,(h[0]+0)/2+4,h[1]+(h[1]>-260?-28:0),36,'#D99373')}${ln(h[0]/2+4,h[1]+(h[1]>-260?-28:0),h[0]-14,h[1],32,'#D99373')}<circle cx="${h[0]}" cy="${h[1]}" r="17" fill="#F0C6A6"/>
+ <circle cx="-34" cy="-486" r="25" fill="#5A3A28"/><circle cx="8" cy="-448" r="46" fill="#F0C6A6"/>
+ <path d="M-40 -440 C-46 -510 40 -520 52 -466 C28 -476 6 -474 -4 -458 C-8 -436 -16 -420 -28 -414Z" fill="#5A3A28"/>
+ <circle cx="36" cy="-450" r="4.500" fill="${INK}"/><path d="M26 -428 Q36 -420 45 -428" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <path d="M-42 -398 Q4 -368 46 -396 L42 -372 Q2 -348 -44 -374Z" fill="${SAGE}"/><path d="M-30 -380 l-14 70 26 4 10 -66Z" fill="${SAGE}"/>`}
+// fondo: papel crema, sol suave y colinas; la banda baja da contraste a los subtítulos blancos
+function bg(t,v=0){const m=t*7;const sh=v*60;return `<rect width="1080" height="1920" fill="#FBF4E8"/><circle cx="${840-v*520}" cy="${330}" r="430" fill="#FFF9EE"/><circle cx="${840-v*520}" cy="${330}" r="290" fill="#FDF0DA" opacity=".8"/>
+ <path d="M-80 ${1290+sh} Q${220+m} ${1190+sh} 560 ${1275} T1180 ${1230} V1920 H-80Z" fill="${PEACH}" opacity=".75" filter="url(#sh)"/>
+ <path d="M-80 ${1330} Q${320-m} ${1265} 700 ${1325} T1180 ${1300} V1920 H-80Z" fill="${SAGE}" filter="url(#sh)"/>
+ <path d="M-80 1410 Q${380+m} 1350 720 1400 T1180 1380 V1920 H-80Z" fill="${DSAGE}" filter="url(#sh)"/>`}
+const defs=`<defs><filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#5a3a1e" flood-opacity=".2"/></filter><filter id="sh1" x="-700" y="-700" width="2500" height="3300" filterUnits="userSpaceOnUse"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#5a3a1e" flood-opacity=".28"/></filter>
+<radialGradient id="glow"><stop offset="0" stop-color="#FFD877" stop-opacity=".95"/><stop offset="1" stop-color="#FFD877" stop-opacity="0"/></radialGradient></defs>`;
+const S={
+paso(t,e){const k=IO(t,e.paso-.15,.75),px=L(235,345,k),dx=L(700,790,IO(t,0,e.paso+.7)),gy=1262;
+ const step=L(26,70,Math.sin(Math.PI*k)),hand=[150,-262];
+ const p=POP(t,e.paso+.45),dp=E(t,0,.6);let o=bg(t);
+ o+=T(540,270,'La recompensa',84,{w:900,o:dp})+T(540,345,'no está en tu bolsillo',42,{w:600,c:GREY,o:E(t,.35)});
+ // huellas y brillo
+ const fx=px+70,fy=gy+2;
+ o+=`<circle cx="${fx}" cy="${fy-20}" r="${190*p}" fill="url(#glow)"/>`;
+ for(let i=0;i<8;i++){const a=-Math.PI*(i+.5)/8,r=95+40*E(t,e.paso+.5,.9),q=1-cl((t-e.paso-.7)/.9);if(p>0)o+=ln(fx+r*Math.cos(a),fy+r*Math.sin(a),fx+(r+24)*Math.cos(a),fy+(r+24)*Math.sin(a),7,GOLD).replace('<line',`<line opacity="${q}"`)}
+ const scale=1.22;
+ o+=G(dx,gy,1.22,dog({lean:-3,step:18*Math.sin(t*7),wag:12*Math.sin(t*11),head:-4}));
+ const cx=dx+76,cy=gy-212,hx=px+hand[0]*scale,hy=gy+hand[1]*scale;
+ o+=G(px,gy,scale,person({step,lift:26*Math.sin(Math.PI*k),hand}));
+ o+=leash(`M${hx} ${hy} Q${(hx+cx)/2} ${(hy+cy)/2+6} ${cx} ${cy}`,1,14);
+ if(p>0){o+=G(765,gy-560+Math.sin(t*2.4)*6,p,card(-235,-66,470,132,66,GOLD)+G(-165,5,.95,paw('#fff'))+T(38,18,'Recompensa',52,{w:800,c:'#fff'}));}
+ return o},
+bucle(t,e){let o=bg(t,1);const cx=540,cy=770,R=292;const pts=[-90,30,150].map(a=>[cx+R*Math.cos(a*Math.PI/180),cy+R*Math.sin(a*Math.PI/180)]);
+ const ev=[e.tira,e.sigues,e.aprende];
+ o+=T(540,255,'Lo que él entiende',74,{w:900,o:E(t,0)});
+ // la correa dibuja el círculo por tramos
+ const k=(IO(t,ev[0]+.2,Math.max(.4,ev[1]-ev[0]-.1))+IO(t,ev[1]+.2,Math.max(.4,ev[2]-ev[1]-.1))+IO(t,ev[2]+.2,.8))/3;
+ o+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#EADBC3" stroke-width="18"/>`;
+ const circ=`M${cx} ${cy-R} A${R} ${R} 0 0 1 ${cx} ${cy+R} A${R} ${R} 0 0 1 ${cx} ${cy-R}`;
+ o+=leash(circ,k,20);
+ const spin=t>ev[2]+1?(t-ev[2]-1)*110:0,a=(-90+360*k+spin)*Math.PI/180;
+ o+=G(cx+R*Math.cos(a),cy+R*Math.sin(a),1,`<circle r="30" fill="${GOLD}" filter="url(#sh)"/>`+G(0,4,.62,paw('#fff')));
+ const f=POP(t,e.funciona);
+ if(f>0)o+=G(cx,cy,f,`<circle r="122" fill="${SAGE}" filter="url(#sh)"/><path d="M-50 2 L-14 40 L56 -36" stroke="#fff" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
+ else o+=G(cx,cy+10,1.9+.06*Math.sin(t*4),paw('#EADBC3'));
+ const ic=[G(-8,62,.52,dog({lean:-4,step:14*Math.sin(t*8),wag:14*Math.sin(t*10)})),G(0,12+4*Math.sin(t*6),1.15,shoe('#C98A6A')),
+  `<path d="M0 -56 C38 -56 54 -20 34 6 C24 18 22 22 22 32 H-22 C-22 22 -24 18 -34 6 C-54 -20 -38 -56 0 -56Z" fill="${GOLD}"/><path d="M-18 44 H18 M-12 58 H12" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>`];
+ ['Tira','Avanzas','Aprende'].forEach((n,i)=>{const p=POP(t,ev[i]);if(p<=0)return;const [x,y]=pts[i];
+  o+=G(x,y,p,`<circle r="112" fill="${CARD}" filter="url(#sh)"/>`+G(0,-14,1,ic[i])+`<g transform="translate(0 112)">${card(-122,-36,244,74,37,INK)}${T(0,15,n,44,{c:'#fff'})}</g>`)});
+ return o},
+tension(t,e){let o=bg(t);const k=IO(t,e.afloja,.95);const vib=(1-k)*Math.sin(t*46)*3.5*cl(t*3);const y=640,x1=205,x2=875;
+ o+=T(540,265,k<.5?'Correa tensa':'Correa floja',88,{w:900,c:k<.5?TER:DSAGE,o:Math.abs(k-.5)*2*E(t,0)});
+ // brazo con correa y collar
+ const sag=L(0,300,k)+k*14*Math.sin((t-e.afloja)*3);const lx=L(x2,x2-45,k);
+ o+=leash(`M${x1} ${y} C${x1+200} ${y+sag+vib} ${lx-200} ${y+sag+vib} ${lx} ${y}`,E(t,0,.7),26,k<.5?TER:'#A9714F');
+ o+=G(x1-10,y,1,`<circle r="86" fill="${CARD}" filter="url(#sh)"/>`+G(-2,16,1.12,shoe(TER)));
+ o+=G(lx+10,y,1,`<circle r="100" fill="${CARD}" filter="url(#sh)"/>`+G(-132,218,.96,`<g clip-path="none">${dog({nocollar:1,head:L(-8,4,k)}).replace(/^[\s\S]*?(<g transform="rotate\([^)]*200\)">[\s\S]*<\/g>)\s*<\/g>$/,'$1')}</g>`));
+ // interruptor
+ const kx=L(300,780,k);o+=card(130,960,820,170,85,'#F3E6CF')+`<rect x="${kx-190+20*(k<.5?1:-1)}" y="976" width="${380}" height="138" rx="69" fill="${k<.5?TER:DSAGE}" filter="url(#sh)"/>`;
+ o+=T(320,1063,'Tensa: párate',46,{c:k<.5?'#fff':GREY})+T(760,1063,'Floja: avanza',46,{c:k<.5?GREY:'#fff'});
+ return o},
+mitad(t,e){let o=bg(t,1);const cx=540,cy=740,R=270;o+=T(540,255,'El paseo perfecto',78,{w:900,o:E(t,0)});
+ o+=`<circle cx="${cx}" cy="${cy}" r="${R+70}" fill="${CARD}" filter="url(#sh)"/>`;
+ const k=IO(t,e.correa-.1,Math.max(.7,e.mitad-e.correa+.35));
+ o+=`<path d="M${cx} ${cy-R} A${R} ${R} 0 0 1 ${cx} ${cy+R}" fill="none" stroke="#E5D4B8" stroke-width="40" stroke-dasharray="6 44" stroke-linecap="round"/>`;
+ o+=leash(`M${cx} ${cy+R} A${R} ${R} 0 0 1 ${cx} ${cy-R}`,k,46);
+ o+=`<line x1="${cx}" x2="${cx}" y1="${cy-170}" y2="${cy+170}" stroke="#EADBC3" stroke-width="5"/>`;
+ o+=G(cx-112,cy-30,E(t,e.correa,.5),`<circle r="46" cy="-30" fill="none" stroke="${TER}" stroke-width="15"/><path d="M0 16 V56" stroke="${TER}" stroke-width="15" stroke-linecap="round"/><path d="M-13 58 h26 v18 a13 13 0 0 1 -26 0Z" fill="${GOLD}"/>`)+T(cx-112,cy+118,'La correa',40,{c:TER,o:E(t,e.correa,.4)});
+ const q=POP(t,e.mitad+.15);if(q>0)o+=G(cx+112,cy+10,q*(1+.05*Math.sin(t*6)),T(0,58,'?',210,{w:900,c:GOLD}));
+ return o},
+cuatro(t,e){let o=bg(t);const k=IO(t,e.dur-.55,.6);
+ // reloj grande que se encoge
+ const cx=540,cy=L(700,330,k),s=L(1,.42,k);const h=t*200;
+ let c=`<circle r="290" fill="${CARD}" filter="url(#sh)"/><circle r="250" fill="none" stroke="${TER}" stroke-width="16"/>`;
+ for(let i=0;i<12;i++)c+=`<g transform="rotate(${i*30})">${ln(0,-222,0,i%3?-206:-190,i%3?8:13,INK)}</g>`;
+ c+=`<g transform="rotate(${h})">${ln(0,0,0,-165,15,INK)}</g><g transform="rotate(${h/12+60})">${ln(0,0,0,-105,20,INK)}</g><circle r="17" fill="${GOLD}"/>`;
+ const x=E(t,e.solo,.5)*(1-k);c+=x>0?`<g opacity="${1-k}"><path d="M-205 205 L${L(-205,205,x)} ${L(205,-205,x)}" stroke="${TER}" stroke-width="30" stroke-linecap="round"/></g>`:'';
+ o+=G(cx,cy,s*E(t,0,.5),c)+T(540,1130,'¿Solo minutos?',72,{w:900,o:E(t,.2)*(1-k*1.6<0?0:1-k*1.6)});
+ const D=[['Duración',e.dur,'M0 -52 a52 52 0 1 1 -.1 0 M0 -26 V2 L20 16 M-16 -72 H16'],['Ritmo',e.ritmo,'M-66 4 H-34 L-16 -46 L10 48 L28 4 H66'],['Terreno',e.terreno,'M-70 46 L-24 -34 L4 12 L26 -18 L70 46 Z'],['Frecuencia',e.frec,'M-54 -40 H54 V52 H-54 Z M-54 -10 H54 M-26 -58 V-28 M26 -58 V-28 M-26 20 h1 M0 20 h1 M26 20 h1']];
+ D.forEach(([n,a,d],i)=>{const p=POP(t,a-.12);if(p<=0)return;const X=i%2?775:305,Y=i<2?640:1005;
+  const col=[TER,GOLD,DSAGE,'#B07A5A'][i];const now=cl(1-(t-a-.9)/.5);
+  o+=G(X,Y,p*(1+.03*now),card(-205,-160,410,320,48)+`<circle cy="-42" r="92" fill="${col}" opacity=".14"/>`+G(0,-42,.98,leash(d,E(t,a,.8),13,col))+T(0,118,n,52,{w:800}))});
+ return o},
+articula(t,e){let o=bg(t,1);o+=T(540,255,'¿Le duelen',80,{w:900,o:E(t,0)})+T(540,345,'las articulaciones?',80,{w:900,o:E(t,.12),c:TER});
+ const gy=1275,X=470,s=2.55;o+=G(X,gy,s*E(t,0,.6),dog({wag:5*Math.sin(t*4),head:7}));
+ [[-84,-104,'cadera'],[-88,-52,'rodilla'],[78,-112,'hombro'],[74,-50,'codo']].forEach(([x,y],i)=>{const a=e.duelen+i*.16,p=POP(t,a);if(p<=0)return;const ph=((t-a)*.9)%1;
+  o+=`<circle cx="${X+x*s}" cy="${gy+y*s}" r="${24+48*ph}" fill="none" stroke="#fff" stroke-width="6" opacity="${1-ph}"/>`+G(X+x*s,gy+y*s,p,`<circle r="28" fill="${TER}" stroke="#fff" stroke-width="7"/>`)});
+ return o},
+cortos(t,e){let o=bg(t);const k=IO(t,e.vez-.1,.6);
+ o+=T(540,250,'Mejor repartido',82,{w:900,o:E(t,0)});
+ const ts=[0,1,2];const names=['Mañana','Tarde','Noche'];
+ ts.forEach(i=>{const a=e.varios+i*.34,p=POP(t,a);if(p<=0)return;const X=225+i*315;const d='M-86 62 C-96 -20 -40 -64 0 -34 C40 -4 78 -40 84 62';const q=IO(t,a+.15,1.1);
+  o+=G(X,540,p,card(-142,-180,284,388,46)+T(0,-112,names[i],44,{w:800})+`<g transform="translate(0 30)">${leash(d,q,15,[GOLD,TER,DSAGE][i])}`+
+   (q>0?`<g id="m${i}" transform="translate(${bz(q)})"><circle r="26" fill="${INK}"/>${G(0,3,.5,paw('#fff'))}</g>`:'')+`</g>`+T(0,166,'corto',38,{w:600,c:GREY}))});
+ const lp=POP(t,e.vez-.15);if(lp>0){const d='M-370 30 C-280 -90 -220 110 -120 10 S40 -80 120 20 S290 70 370 -30';
+  o+=G(540,985,lp,`<g opacity="${1-.35*E(t,e.largo+.2,.5)}">`+card(-450,-160,900,320,46)+T(-400,-90,'Uno largo',44,{w:800,a:'start',c:GREY})+leash(d,IO(t,e.vez,.9),15,'#C9B79C')+'</g>');
+  const x=POP(t,e.largo+.15);if(x>0)o+=G(925,870,x,`<circle r="52" fill="${TER}" filter="url(#sh)"/><path d="M-18 -18 L18 18 M18 -18 L-18 18" stroke="#fff" stroke-width="13" stroke-linecap="round"/>`);
+ }
+ ts.forEach(i=>{const p=POP(t,e.largo+.45+i*.1);if(p>0)o+=G(225+i*315+118,372,p,`<circle r="38" fill="${DSAGE}" filter="url(#sh)"/><path d="M-16 1 L-4 13 L18 -12" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`)});
+ return o}};
+const tmp=document.createElementNS('http://www.w3.org/2000/svg','path');tmp.setAttribute('d','M-86 62 C-96 -20 -40 -64 0 -34 C40 -4 78 -40 84 62');const TL=tmp.getTotalLength();
+function bz(q){const p=tmp.getPointAtLength(TL*q);return p.x+' '+p.y}
+const el=document.getElementById('s');window.draw=(n,t,e)=>{el.innerHTML=defs+S[n](t,e)};
+</script>
