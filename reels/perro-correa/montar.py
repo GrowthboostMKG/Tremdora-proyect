@@ -131,9 +131,18 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         a, b = WT[201][0], WT[204][0] - .07
         ev.append(f"Dialogue: 2,{ts(a)},{ts(b)},Sub,,0,0,0,,{{\\an5\\pos(930,330)\\fad(250,150)\\fscx70\\fscy70\\t(0,300,\\fscx100\\fscy100)\\bord0\\shad3\\p1}}m 0 0 l 84 0 l 84 118 l 42 84 l 0 118")
     open(f"{TMP}/subs.ass", "w").write(H + "\n".join(ev) + "\n")
+CIERRE = 3.0 if "--cierre" in sys.argv else 0      # promo del eBook como cierre, en silencio, tras la última frase
+if CIERRE:
+    p = glob.glob(f"{U}/2dfb6b7c*")[0]; n = round(CIERRE * FPS)
+    run(f"ffmpeg -v error -y -sseof -0.2 -i {TMP}/seg/ac8b34ce.mp4 -update 1 {TMP}/ultimo.png")
+    run(f"ffmpeg -v error -y -loop 1 -framerate {FPS} -t {CIERRE} -i {TMP}/ultimo.png -loop 1 -framerate {FPS} -t {CIERRE} -i '{p}' -filter_complex "
+        f"\"[1:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,gblur=45,eq=brightness=-.18[bg];[b]scale=1040:-2:flags=lanczos[fg];"
+        f"[bg][fg]overlay=(W-w)/2:(H-h)/2-60,scale=2160:3840,zoompan=z='1+.025*on/{n}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s=1080x1920:fps={FPS},setsar=1,format=yuv420p[c];"
+        f"[0:v]setsar=1,format=yuv420p[u];[u][c]xfade=transition=fade:duration=0.45:offset=0,{OUTC}[v]\" -map \"[v]\" -frames:v {n} -c:v libx264 -preset veryfast -crf 16 -colorspace bt709 -color_primaries bt709 -color_trc bt709 {TMP}/seg/cierre.mp4")
+    print("cierre", dur(f"{TMP}/seg/cierre.mp4"))
 if "--final" in sys.argv or ALL:
-    open(f"{TMP}/list{SFX}.txt", "w").write("".join(f"file 'seg/{fn(s[1])}.mp4'\n" for s in SEG))
-    OUT = f"{W}/reel_perro_correa{'_con_ebook' if VARIANTE else ''}.mp4"
-    run(f"ffmpeg -v error -y -f concat -safe 0 -i {TMP}/list{SFX}.txt -i {VOZ} -filter_complex \"[1:a]aformat=channel_layouts=stereo,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=44100,apad[a];[0:v]ass={TMP}/subs.ass,format=yuv420p,setsar=1[v]\" -map \"[v]\" -map \"[a]\" -t {END:.3f} "
+    open(f"{TMP}/list{SFX}{'_c' if CIERRE else ''}.txt", "w").write("".join(f"file 'seg/{fn(s[1])}.mp4'\n" for s in SEG) + ("file 'seg/cierre.mp4'\n" if CIERRE else ""))
+    OUT = f"{W}/reel_perro_correa{'_con_ebook' if VARIANTE else ''}{'_cierre_ebook' if CIERRE else ''}.mp4"
+    run(f"ffmpeg -v error -y -f concat -safe 0 -i {TMP}/list{SFX}{'_c' if CIERRE else ''}.txt -i {VOZ} -filter_complex \"[1:a]aformat=channel_layouts=stereo,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=44100,apad[a];[0:v]ass={TMP}/subs.ass,format=yuv420p,setsar=1[v]\" -map \"[v]\" -map \"[a]\" -t {END + CIERRE:.3f} "
         f"-c:v libx264 -preset medium -crf 19 -r {FPS} -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 192k -movflags +faststart {OUT}")
     print(OUT, dur(OUT))
