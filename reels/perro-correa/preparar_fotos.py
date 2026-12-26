@@ -13,5 +13,6 @@ for n, x, w in (("2b8c9c29", 350, 610), ("c4298b6b", 385, 600)):
     bg = ImageEnhance.Brightness(ImageOps.fit(im, (1080, 1920)).filter(ImageFilter.GaussianBlur(45))).enhance(.85)
     y = 40; bg.paste(fg, (0, y), fade(*fg.size, 160, 330)); bg.save(f"{O}/{n}.png")
 im = op("e0906013"); im = im.resize((round(im.width * 1920 / im.height), 1920), Image.LANCZOS); x = (im.width - 1080) // 2 - 40; im = im.crop((x, 0, x + 1080, 1920))
-up = 350; c = Image.new("RGB", (1080, 1920)); ref = im.crop((0, 1880, 1080, 1920)).filter(ImageFilter.GaussianBlur(14)).resize((1080, 520)).filter(ImageFilter.GaussianBlur(30))
-c.paste(ref, (0, 1400)); part = im.crop((0, up, 1080, 1920)); c.paste(part, (0, 0), fade(*part.size, 0, 110)); c.save(f"{O}/e0906013.png")
+up = 290; strip = im.crop((0, 1735, 1080, 1920)); c = Image.new("RGB", (1080, 1920)); c.paste(im.crop((0, up, 1080, 1920)), (0, 0))
+fl = ImageOps.flip(strip); c.paste(fl, (0, 1920 - up)); c.paste(strip, (0, 1920 - up + strip.height))       # prolonga el camino con su propia textura
+soft = c.filter(ImageFilter.GaussianBlur(7)); m = fade(1080, 420, 200, 0); c.paste(soft.crop((0, 1500, 1080, 1920)), (0, 1500), m); c.save(f"{O}/e0906013.png")
