@@ -64,7 +64,7 @@ for ph in ["recompensa", "el paso", "diez minutos", "huele bien", "tirar funcion
 SEG = [
  (0, "0fd952e8", "vid", {}), (9, "83d43756", "img", {}), (14, "72785fda", "img", {}), (19, "paso", "gfx", {}),
  (29, "a877cbc0", "img", {}), (39, "cc42784a", "vid", {"to": 1.5}), (45, "8e27ebc1", "vid", {}), (51, "e0906013", "img", {"y": .75}),
- (54, "bucle", "gfx", {}), (65, "1ba9ef2d", "vid", {}), (73, "1e4763bb", "img", {}), (76, "890b1d9f", "img", {}),
+ (54, "bucle", "gfx", {}), (65, "1ba9ef2d", "vid", {}), (73, "f3042fe3", "img", {}), (76, "df0608d2", "img", {"z": (1.0, 1.045)}),
  (82, "d099a618", "vid", {}), (88, "2fb30393", "img", {}), (91, "tension", "gfx", {}),
  (100, "df6b0bae", "vid", {"ss": 1.3, "y": 0}), (107, "91f42b39", "img", {}), (110, "2b8c9c29", "img", {}), (117, "c4298b6b", "img", {}),
  (120, "9d54d3c0", "img", {}), (126, "mitad", "gfx", {}), (133, "38007f68", "vid", {"ss": .6}), (139, "cuatro", "gfx", {}),
@@ -90,7 +90,7 @@ def seg(k):
     _, f, kind, o = SEG[k]; n = B[k+1] - B[k]; d = n / FPS; out = f"{TMP}/seg/{fn(f)}.mp4"
     if kind == "gfx": return
     p = (glob.glob(f"{TMP}/fotos/{f}.png") or glob.glob(f"{U}/{f}*"))[0]; y = o.get("y", .5)
-    z0, z1 = (1.04, 1.13) if k % 2 == 0 else (1.13, 1.04)      # zoom suave, alternando entrada y salida
+    z0, z1 = (1.04, 1.13) if k % 2 == 0 else (1.13, 1.04); z0, z1 = o.get("z", (z0, z1))      # zoom suave, alternando
     zp = lambda a, b: f"scale=2160:3840,zoompan=z='{a}+({b}-{a})*on/{n}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s=1080x1920:fps={FPS}"
     cov = f"scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920:(iw-1080)/2:(ih-1920)*{y}"
     if kind == "vid":
