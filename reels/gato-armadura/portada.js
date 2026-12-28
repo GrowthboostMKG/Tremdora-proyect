@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--allow-file-access-from-files']}),p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('file://'+__dirname+'/graficos.html');
+await p.evaluate(async()=>{await init('escudo');draw(4,{grasa:1,escudo:2});const c=document.getElementById('cam');c.setAttribute('transform','translate(0 20)');c.insertAdjacentHTML('afterend','<text x="540" y="1498" text-anchor="middle" style="font:italic 600 122px C;fill:#F6E3C4">No es grasa.</text><text x="540" y="1630" text-anchor="middle" style="font:italic 600 132px C;fill:#F2C860">Es su armadura</text>')});
+await p.screenshot({path:__dirname+'/portada_gato_armadura.png'});await b.close()})()
