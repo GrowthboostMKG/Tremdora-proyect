@@ -59,18 +59,18 @@ for ph in ["mensaje", "cobbing", "mazorca", "más tierno", "su mamá", "hermanos
         if NW[i:i + len(k)] == k: HL[i:i + len(k)] = [True] * len(k)
 # (frase en la que entra, archivo, tipo, opciones)
 SEG = [
- ("esto que", "5b89e501", "vid", {"to": 1.62, "hook": 1}), ("es un mensaje", "9aaf7466", "vid", {}),
+ ("esto que", "5b89e501", "vid", {"to": 1.62, "hook": 1}), ("es un mensaje", "3d9eae7e", "img", {"x": .42}),
  ("y cuando lo", "c669561b", "vid", {"x": .5}), ("no volverás", "5503d4b7", "vid", {"y": .9}),
  ("se llama", "mazorca", "gfx", {}), ("pero lo más", "aaaf2bc4", "vid", {"z": (1.0, 1.1)}),
  ("de cachorro", "263ced1b", "vid", {"to": 2.35, "x": .35}), ("después él", "hermanos", "gfx", {}),
  ("y sabes qué", "65a4a8bc", "img", {"x": .55}), ("hoy con", "7501d255", "vid", {"x": .72, "fade": 1}),
  ("la usa", "c89aa2fa", "img", {"x": .9}), ("su mandíbula", "fuerza", "gfx", {}), ("además sabes", "84c8f7a8", "vid", {"to": 1.0}), ("y eso le", "c3f29482", "vid", {}),
- ("pero cuidado", "44b2fb76", "img", {"x": .45}), ("no todos", "438b5774", "vid", {"ss": 1.0, "to": 2.2, "x": .2, "pre": "crop=1206:2142:0:240,"}), ("los mordisquitos son", "1fef43e4", "vid", {"ss": .8, "x": .55}),
+ ("pero cuidado", "44b2fb76", "img", {"x": .45}), ("no todos", "438b5774", "vid", {"ss": .27, "to": 2.2, "x": .2, "pre": "crop=1206:2142:0:240,"}),
  ("si está rígido", "efd5cafd", "vid", {"y": 1}), ("para y dale", "espacio", "gfx", {}), ("y si juega", "d1c07683", "vid", {}), ("un consejo", "c0e0784b", "vid", {"x": .2}),
  ("déjala", "pasos", "gfx", {}), ("un juguete", "64d6da0f", "vid", {"ss": .75, "to": 2.1}),
  ("ahora", "fd7dae4a", "vid", {}), ("y mueve", "af0c9d24", "vid", {"to": 2.3}), ("te está cuidando", "9aa1d145", "vid", {"x": 1}), ("igual que", "corazon", "gfx", {}),
  ("y si ese", "a5b37cf8", "vid", {"x": .3}), ("que tanto", "469f6c8e", "vid", {"x": .5}), ("lo pasa mal", "5acdb437", "img", {"crop": "640:1138:200:290", "z": (1.0, 1.1)}),
- ("comenta", "muestra", "gfx", {}), ("para ayudarlo", "3e35ffea", "vid", {}), ("y envíaselo", "81d78507", "vid", {}), ("ay que", "3d9eae7e", "img", {"x": .42, "z": (1.0, 1.09)}),
+ ("comenta", "muestra", "gfx", {}), ("para ayudarlo", "3e35ffea", "vid", {}), ("y envíaselo", "81d78507", "vid", {}), ("ay que", "44960d7d", "img", {"x": .95, "z": (1.0, 1.09)}),
 ]
 assert len({s[1] for s in SEG}) == len(SEG)
 IDX = []
